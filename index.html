@@ -8,20 +8,24 @@
 <link rel="icon" href="data:,">
 <style>* { box-sizing:border-box }
 :root { --gold:#ffd36c; --cyan:#51dfeb; --navy:#09213c; --accent:var(--cyan); color-scheme:light }
-body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:#0a1a39; color:white }
+body { display:flex; flex-direction:column; min-height:100svh; margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:#0a1a39; color:white }
 #scenery { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
   background:radial-gradient(ellipse at 35% 104%,#eda38e 0%,#4780aa 25%,transparent 55%),
   radial-gradient(ellipse at 75% 65%,#275887,transparent 65%),linear-gradient(165deg,#06152e,#152857 61%,#305686) }
 .stars,.shore { position:absolute; bottom:0; width:100%; height:100% }
 .shore { height:clamp(155px,32vh,34vw) }
-header { display:flex; align-items:center; justify-content:space-between; padding:clamp(16px,3vh,32px) clamp(24px,4vw,76px) 0; max-width:1740px; margin:auto }
+header { display:flex; align-items:center; justify-content:space-between; padding:clamp(16px,3vh,32px) clamp(24px,4vw,76px) 0; width:100%; max-width:1740px; margin:0 auto }
 #logo { width:clamp(136px,13vw,188px) }
 #logo svg, h1 svg, .sheet { display:block; width:100%; height:auto }
-main { display:flex; justify-content:center; align-items:center; gap:clamp(50px,9vw,175px); padding:2.6vh 4vw 4vh; min-height:calc(100svh - 86px) }
+main { flex:1; display:flex; justify-content:center; align-items:center; gap:clamp(50px,9vw,175px); padding:2svh 4vw 2.5svh }
 aside { width:clamp(290px,26vw,380px); text-align:center; filter:drop-shadow(0 3px 7px #04193c33) }
 h1 { width:85%; max-width:32vh; margin:0 auto 30px; position:relative; line-height:1 }
 h1::before, h1::after { position:absolute; content:'✦'; color:var(--gold); font-size:clamp(24px,2.8vw,44px); top:-7%; left:100% }
 h1::after { font-size:1.3rem; left:-4%; top:36% }
+#heading:has(+ .release-badge) { margin-bottom:0 }
+.release-badge { display:block; width:fit-content; margin:16px auto 22px; padding:5px 16px 6px 18px;
+  font-size:.875rem; line-height:1.2; font-weight:850; letter-spacing:.15em; text-transform:uppercase;
+  border-radius:99px; box-shadow:0 2px 0 #07173355 }
 #place { display:flex; gap:6px; align-items:center; justify-content:center; font-size:1.08rem; font-weight:650; color:#95f3ff }
 #place svg { width:19px }
 #date { font-size:clamp(1.45rem,2.05vw,2rem); font-weight:750; letter-spacing:-.035em; margin:.25em 0 .3em }
@@ -38,7 +42,7 @@ button:disabled { opacity:.55; cursor:default }
 #settings svg { width:19px }
 #print { font-size:1.23rem; padding:16px; box-shadow:0 4px #d89938,0 7px 18px #04153530 }
 #help { text-shadow:0 1px 4px #001632; font-size:.9rem; color:#fff; font-weight:550; margin:18px 0 0 }
-#pages { width:min(53vw, 816px, max(435px,calc((100svh - 128px) * .772727))); background:white;
+#pages { width:min(53vw, 816px, max(435px,calc((92svh - 90px) * .772727))); background:white;
   border-radius:5px; overflow:hidden; box-shadow:0 0 0 1px #060d244d,0 18px 54px #03132f66; color:#003845; --accent:#00abca }
 .sheet { font-family:"Segoe UI",sans-serif }
 [hidden] {display:none!important}
@@ -53,7 +57,8 @@ details {border-top:1px solid #d5e7ee;padding:7px 0;margin-top:6px}
 #reset-picks,#fold-reset {background:#e8f5f7;font-size:.9rem;margin:8px 0}
 summary {font-weight:750;cursor:pointer;color:#086477;line-height:2.1}
 fieldset {min-width:0}
-dialog { width:min(420px,calc(100% - 32px)); max-height:94svh; border:none; border-radius:24px; color:var(--navy); padding:24px; box-shadow:0 24px 70px #0005 }
+dialog { --pad:24px; width:min(420px,calc(100% - 32px)); max-height:94svh; border:none; border-radius:24px; color:var(--navy); padding:0 var(--pad) var(--pad); box-shadow:0 24px 70px #0005; scroll-padding-block:calc(var(--pad) + 56px) 12px }
+dialog form > .row { position:sticky; top:0; background:white; padding:var(--pad) 0 6px; z-index:1 }
 dialog::backdrop { background:#021127a8; backdrop-filter:blur(4px) }
 .row { display:flex; align-items:center; justify-content:space-between; gap:8px }
 .close { background:#eef5fa; padding:9px; border-radius:50%; width:44px }
@@ -68,6 +73,29 @@ input[type=checkbox] { width:20px; height:20px; margin:0 }
 #tonight {padding:8px 0; font-size:.94rem; color:#00768b; background:white}
 #issue {color:#a13420}
 #done { width:100%; margin-top:10px }
+footer { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0 14px; padding:0 12px;
+  border-top:1px solid #93d7ff30; background:#06152ee8; color:#deecf8; text-align:center; font-size:.85rem }
+footer a, #open-about { color:#95f3ff; text-decoration:none; text-underline-offset:3px; font-weight:600 }
+footer span + span { border-inline:1px solid #93d7ff55; padding-inline:14px }
+#open-about { font-size:inherit; min-height:35px; padding:0; border:0; border-radius:4px; background:none; transform:none }
+footer a:hover, #open-about:hover { color:white; text-decoration:underline }
+#about { font-size:.94rem; line-height:1.45; overflow-wrap:anywhere }
+#about > summary { font-size:1rem }
+#about p { margin:6px 0 12px }
+#about h3 { font-size:1rem; margin:18px 0 4px }
+#about a { color:#00677a; font-weight:600; text-underline-offset:2px }
+#about .credit { background:#eaf8fa; padding:10px 14px; border-radius:14px }
+#about .credit h3 { margin:0 }
+#about #credit { margin:6px 0 2px }
+#about :focus-visible { outline-color:#087588; outline-offset:2px }
+#copy-credit { padding:6px 10px; min-height:36px; border-radius:9px; font-size:.85rem; color:white; background:#086477 }
+#copy-credit:hover { background:#004f60 }
+#credit-text { width:100%; padding:6px; border:1px solid #588591; border-radius:6px; font:inherit; resize:vertical }
+#copy-status:not(:empty), #build-info { display:block; margin-top:10px }
+.license { padding:0; margin:0 }
+.license summary { line-height:1.4; padding:10px 0 }
+.license small { display:block; margin-left:1.1rem; font-weight:500 }
+.license div { overflow:auto; max-height:40svh; padding:4px 12px; background:#f2f7fa; border-radius:10px; font-size:.88rem; margin-bottom:12px }
 :focus-visible { outline:3px solid #36dfef; outline-offset:4px }
 @media screen and (min-width:901px) and (max-height:820px) {
   h1 { max-width:230px; margin-bottom:22px }
@@ -75,11 +103,12 @@ input[type=checkbox] { width:20px; height:20px; margin:0 }
   main { padding:12px 4vw 25px }
 }
 @media screen and (max-width:900px) {
-  dialog { padding:18px }
+  dialog { --pad:18px }
   header { padding:16px 18px 0 }
   main { flex-direction:column; padding:24px 14px 32px; gap:20px }
   aside { width:100% }
   h1 { width:166px; margin-bottom:20px }
+  .release-badge { margin:10px auto 15px; font-size:.75rem; padding:4px 13px 5px 15px }
   #date { font-size:1.5rem }
   #time,#place { font-size:1rem }
   .actions { grid-template-columns:1fr 1fr; margin-top:21px; max-width:440px; gap:10px }
@@ -89,7 +118,16 @@ input[type=checkbox] { width:20px; height:20px; margin:0 }
   #pages { width:min(100%,620px) }
   .shore { height:18svh }
 }
-@media screen and (max-width:360px) { .actions { grid-template-columns:1fr } }
+@media screen and (max-width:640px) {
+  footer { padding:9px 8px 0; font-size:.8rem }
+  footer span:first-child { width:100% }
+  footer span + span { border-left:0; padding-left:0 }
+  #open-about { min-height:44px }
+}
+@media screen and (max-width:360px) {
+  .actions { grid-template-columns:1fr }
+  .credit .row { flex-wrap:wrap }
+}
 @media (prefers-reduced-motion:reduce) { * {transition:none!important; animation:none!important} }
 @page {size:letter portrait; margin:0}
 @media print {
@@ -112,6 +150,7 @@ input[type=checkbox] { width:20px; height:20px; margin:0 }
 <main>
   <aside>
     <h1 aria-label="Home Dome" id="heading"></h1>
+    <span class="release-badge" style="background:#83ceff;color:#072f52">Alpha</span>
     <div id="place" data-icon="pin">Beulah, Michigan</div>
     <div id="date">Preparing the sky…</div>
     <div id="time"></div><div id="reason" role="status"></div>
@@ -123,6 +162,11 @@ input[type=checkbox] { width:20px; height:20px; margin:0 }
   </aside>
   <section id="pages" aria-label="Sheet preview" aria-live="polite"></section>
 </main>
+<footer>
+  <span>© 2026 <a href="https://discovercognition.org/" target="_blank" rel="noopener noreferrer">COGNiTiON Science &amp; Discovery Center</a></span>
+  <span>501(c)(3) nonprofit</span>
+  <button id="open-about" type="button" aria-haspopup="dialog" aria-controls="options">About &amp; Licenses</button>
+</footer>
 <dialog id="options" aria-labelledby="panel-title">
   <form method="dialog">
     <div class="row"><h2 id="panel-title">Sheet settings</h2><button type="submit" class="close" data-icon="close" aria-label="Close"></button></div>
@@ -210,9 +254,400 @@ input[type=checkbox] { width:20px; height:20px; margin:0 }
       <label>Overlap ° <input type="number" min="0" max="90" step="any" value="90" id="overlap"></label>
       <small>90° matches the corners. Use 60° for a trial or 0° for a flat sheet.</small>
       <small id="width"></small>
-      <label><input id="writing" type="checkbox" checked> Name and date lines</label>
       <label><input id="ruler" type="checkbox"> Show a 1 inch test line</label>
     </fieldset>
+    <details id="about">
+      <summary>About Home Dome</summary>
+      <p>Home Dome is a free activity from <a href="https://discovercognition.org/" target="_blank" rel="noopener noreferrer">COGNiTiON Science &amp; Discovery Center</a> in Beulah, Michigan.
+        Our 501(c)(3) nonprofit helps families explore science through hands-on learning.</p>
+      <p>Designed by <strong>Aaron Michael Harris</strong></p>
+      <h3>Print and share</h3>
+      <p>You can print, share and adapt the sheets for noncommercial use.
+        When you share them, credit COGNiTiON, link to the license and describe any changes.</p>
+      <div class="credit">
+        <div class="row"><h3>Suggested credit</h3><button type="button" id="copy-credit">Copy credit</button></div>
+        <p id="credit"><a href="https://discovercognition.org/homedome" target="_blank" rel="noopener noreferrer">Home Dome</a> © 2026 COGNiTiON Science &amp; Discovery Center · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a></p>
+        <textarea hidden readonly id="credit-text" aria-label="Credit with links" aria-describedby="copy-status" rows="5"></textarea>
+        <small id="copy-status" role="status"></small>
+      </div>
+      <h3>Licenses and credits</h3>
+      <p>COGNiTiON reserves the rights to its name, logos and wordmarks. You can keep them on unchanged copies.
+        Do not imply endorsement. <a href="https://discovercognition.org/" target="_blank" rel="noopener noreferrer">Contact COGNiTiON</a> for commercial use of the sheets.</p>
+      <p>Open any license to read the full terms offline.</p>
+      <details class="license">
+        <summary>Educational materials · CC BY-NC 4.0</summary>
+        <div tabindex="0" role="region" aria-label="CC BY-NC 4.0 terms"><p>Attribution-NonCommercial 4.0 International</p>
+<hr>
+<p>Creative Commons Corporation ("Creative Commons") is not a law firm and
+does not provide legal services or legal advice. Distribution of
+Creative Commons public licenses does not create a lawyer-client or
+other relationship. Creative Commons makes its licenses and related
+information available on an "as-is" basis. Creative Commons gives no
+warranties regarding its licenses, any material licensed under their
+terms and conditions, or any related information. Creative Commons
+disclaims all liability for damages resulting from their use to the
+fullest extent possible.</p>
+<p>Using Creative Commons Public Licenses</p>
+<p>Creative Commons public licenses provide a standard set of terms and
+conditions that creators and other rights holders may use to share
+original works of authorship and other material subject to copyright
+and certain other rights specified in the public license below. The
+following considerations are for informational purposes only, are not
+exhaustive, and do not form part of our licenses.</p>
+<p>     Considerations for licensors: Our public licenses are
+     intended for use by those authorized to give the public
+     permission to use material in ways otherwise restricted by
+     copyright and certain other rights. Our licenses are
+     irrevocable. Licensors should read and understand the terms
+     and conditions of the license they choose before applying it.
+     Licensors should also secure all rights necessary before
+     applying our licenses so that the public can reuse the
+     material as expected. Licensors should clearly mark any
+     material not subject to the license. This includes other CC-
+     licensed material, or material used under an exception or
+     limitation to copyright. More considerations for licensors:
+    wiki.creativecommons.org/Considerations_for_licensors</p>
+<p>     Considerations for the public: By using one of our public
+     licenses, a licensor grants the public permission to use the
+     licensed material under specified terms and conditions. If
+     the licensor's permission is not necessary for any reason--for
+     example, because of any applicable exception or limitation to
+     copyright--then that use is not regulated by the license. Our
+     licenses grant only permissions under copyright and certain
+     other rights that a licensor has authority to grant. Use of
+     the licensed material may still be restricted for other
+     reasons, including because others have copyright or other
+     rights in the material. A licensor may make special requests,
+     such as asking that all changes be marked or described.
+     Although not required by our licenses, you are encouraged to
+     respect those requests where reasonable. More considerations
+     for the public:
+    wiki.creativecommons.org/Considerations_for_licensees</p>
+<hr>
+<p>Creative Commons Attribution-NonCommercial 4.0 International Public
+License</p>
+<p>By exercising the Licensed Rights (defined below), You accept and agree
+to be bound by the terms and conditions of this Creative Commons
+Attribution-NonCommercial 4.0 International Public License ("Public
+License"). To the extent this Public License may be interpreted as a
+contract, You are granted the Licensed Rights in consideration of Your
+acceptance of these terms and conditions, and the Licensor grants You
+such rights in consideration of benefits the Licensor receives from
+making the Licensed Material available under these terms and
+conditions.</p>
+<p>Section 1 -- Definitions.</p>
+<p>  a. Adapted Material means material subject to Copyright and Similar
+     Rights that is derived from or based upon the Licensed Material
+     and in which the Licensed Material is translated, altered,
+     arranged, transformed, or otherwise modified in a manner requiring
+     permission under the Copyright and Similar Rights held by the
+     Licensor. For purposes of this Public License, where the Licensed
+     Material is a musical work, performance, or sound recording,
+     Adapted Material is always produced where the Licensed Material is
+     synched in timed relation with a moving image.</p>
+<p>  b. Adapter's License means the license You apply to Your Copyright
+     and Similar Rights in Your contributions to Adapted Material in
+     accordance with the terms and conditions of this Public License.</p>
+<p>  c. Copyright and Similar Rights means copyright and/or similar rights
+     closely related to copyright including, without limitation,
+     performance, broadcast, sound recording, and Sui Generis Database
+     Rights, without regard to how the rights are labeled or
+     categorized. For purposes of this Public License, the rights
+     specified in Section 2(b)(1)-(2) are not Copyright and Similar
+     Rights.
+  d. Effective Technological Measures means those measures that, in the
+     absence of proper authority, may not be circumvented under laws
+     fulfilling obligations under Article 11 of the WIPO Copyright
+     Treaty adopted on December 20, 1996, and/or similar international
+     agreements.</p>
+<p>  e. Exceptions and Limitations means fair use, fair dealing, and/or
+     any other exception or limitation to Copyright and Similar Rights
+     that applies to Your use of the Licensed Material.</p>
+<p>  f. Licensed Material means the artistic or literary work, database,
+     or other material to which the Licensor applied this Public
+     License.</p>
+<p>  g. Licensed Rights means the rights granted to You subject to the
+     terms and conditions of this Public License, which are limited to
+     all Copyright and Similar Rights that apply to Your use of the
+     Licensed Material and that the Licensor has authority to license.</p>
+<p>  h. Licensor means the individual(s) or entity(ies) granting rights
+     under this Public License.</p>
+<p>  i. NonCommercial means not primarily intended for or directed towards
+     commercial advantage or monetary compensation. For purposes of
+     this Public License, the exchange of the Licensed Material for
+     other material subject to Copyright and Similar Rights by digital
+     file-sharing or similar means is NonCommercial provided there is
+     no payment of monetary compensation in connection with the
+     exchange.</p>
+<p>  j. Share means to provide material to the public by any means or
+     process that requires permission under the Licensed Rights, such
+     as reproduction, public display, public performance, distribution,
+     dissemination, communication, or importation, and to make material
+     available to the public including in ways that members of the
+     public may access the material from a place and at a time
+     individually chosen by them.</p>
+<p>  k. Sui Generis Database Rights means rights other than copyright
+     resulting from Directive 96/9/EC of the European Parliament and of
+     the Council of 11 March 1996 on the legal protection of databases,
+     as amended and/or succeeded, as well as other essentially
+     equivalent rights anywhere in the world.</p>
+<p>  l. You means the individual or entity exercising the Licensed Rights
+     under this Public License. Your has a corresponding meaning.</p>
+<p>Section 2 -- Scope.</p>
+<p>  a. License grant.</p>
+<p>       1. Subject to the terms and conditions of this Public License,
+          the Licensor hereby grants You a worldwide, royalty-free,
+          non-sublicensable, non-exclusive, irrevocable license to
+          exercise the Licensed Rights in the Licensed Material to:</p>
+<p>            a. reproduce and Share the Licensed Material, in whole or
+               in part, for NonCommercial purposes only; and</p>
+<p>            b. produce, reproduce, and Share Adapted Material for
+               NonCommercial purposes only.</p>
+<p>       2. Exceptions and Limitations. For the avoidance of doubt, where
+          Exceptions and Limitations apply to Your use, this Public
+          License does not apply, and You do not need to comply with
+          its terms and conditions.</p>
+<p>       3. Term. The term of this Public License is specified in Section
+          6(a).</p>
+<p>       4. Media and formats; technical modifications allowed. The
+          Licensor authorizes You to exercise the Licensed Rights in
+          all media and formats whether now known or hereafter created,
+          and to make technical modifications necessary to do so. The
+          Licensor waives and/or agrees not to assert any right or
+          authority to forbid You from making technical modifications
+          necessary to exercise the Licensed Rights, including
+          technical modifications necessary to circumvent Effective
+          Technological Measures. For purposes of this Public License,
+          simply making modifications authorized by this Section 2(a)
+          (4) never produces Adapted Material.</p>
+<p>       5. Downstream recipients.</p>
+<p>            a. Offer from the Licensor -- Licensed Material. Every
+               recipient of the Licensed Material automatically
+               receives an offer from the Licensor to exercise the
+               Licensed Rights under the terms and conditions of this
+               Public License.</p>
+<p>            b. No downstream restrictions. You may not offer or impose
+               any additional or different terms or conditions on, or
+               apply any Effective Technological Measures to, the
+               Licensed Material if doing so restricts exercise of the
+               Licensed Rights by any recipient of the Licensed
+               Material.</p>
+<p>       6. No endorsement. Nothing in this Public License constitutes or
+          may be construed as permission to assert or imply that You
+          are, or that Your use of the Licensed Material is, connected
+          with, or sponsored, endorsed, or granted official status by,
+          the Licensor or others designated to receive attribution as
+          provided in Section 3(a)(1)(A)(i).</p>
+<p>  b. Other rights.</p>
+<p>       1. Moral rights, such as the right of integrity, are not
+          licensed under this Public License, nor are publicity,
+          privacy, and/or other similar personality rights; however, to
+          the extent possible, the Licensor waives and/or agrees not to
+          assert any such rights held by the Licensor to the limited
+          extent necessary to allow You to exercise the Licensed
+          Rights, but not otherwise.</p>
+<p>       2. Patent and trademark rights are not licensed under this
+          Public License.</p>
+<p>       3. To the extent possible, the Licensor waives any right to
+          collect royalties from You for the exercise of the Licensed
+          Rights, whether directly or through a collecting society
+          under any voluntary or waivable statutory or compulsory
+          licensing scheme. In all other cases the Licensor expressly
+          reserves any right to collect such royalties, including when
+          the Licensed Material is used other than for NonCommercial
+          purposes.</p>
+<p>Section 3 -- License Conditions.</p>
+<p>Your exercise of the Licensed Rights is expressly made subject to the
+following conditions.</p>
+<p>  a. Attribution.</p>
+<p>       1. If You Share the Licensed Material (including in modified
+          form), You must:</p>
+<p>            a. retain the following if it is supplied by the Licensor
+               with the Licensed Material:</p>
+<p>                 i. identification of the creator(s) of the Licensed
+                    Material and any others designated to receive
+                    attribution, in any reasonable manner requested by
+                    the Licensor (including by pseudonym if
+                    designated);</p>
+<p>                ii. a copyright notice;</p>
+<p>               iii. a notice that refers to this Public License;</p>
+<p>                iv. a notice that refers to the disclaimer of
+                    warranties;</p>
+<p>                 v. a URI or hyperlink to the Licensed Material to the
+                    extent reasonably practicable;</p>
+<p>            b. indicate if You modified the Licensed Material and
+               retain an indication of any previous modifications; and</p>
+<p>            c. indicate the Licensed Material is licensed under this
+               Public License, and include the text of, or the URI or
+               hyperlink to, this Public License.</p>
+<p>       2. You may satisfy the conditions in Section 3(a)(1) in any
+          reasonable manner based on the medium, means, and context in
+          which You Share the Licensed Material. For example, it may be
+          reasonable to satisfy the conditions by providing a URI or
+          hyperlink to a resource that includes the required
+          information.</p>
+<p>       3. If requested by the Licensor, You must remove any of the
+          information required by Section 3(a)(1)(A) to the extent
+          reasonably practicable.</p>
+<p>       4. If You Share Adapted Material You produce, the Adapter's
+          License You apply must not prevent recipients of the Adapted
+          Material from complying with this Public License.</p>
+<p>Section 4 -- Sui Generis Database Rights.</p>
+<p>Where the Licensed Rights include Sui Generis Database Rights that
+apply to Your use of the Licensed Material:</p>
+<p>  a. for the avoidance of doubt, Section 2(a)(1) grants You the right
+     to extract, reuse, reproduce, and Share all or a substantial
+     portion of the contents of the database for NonCommercial purposes
+     only;</p>
+<p>  b. if You include all or a substantial portion of the database
+     contents in a database in which You have Sui Generis Database
+     Rights, then the database in which You have Sui Generis Database
+     Rights (but not its individual contents) is Adapted Material; and</p>
+<p>  c. You must comply with the conditions in Section 3(a) if You Share
+     all or a substantial portion of the contents of the database.</p>
+<p>For the avoidance of doubt, this Section 4 supplements and does not
+replace Your obligations under this Public License where the Licensed
+Rights include other Copyright and Similar Rights.</p>
+<p>Section 5 -- Disclaimer of Warranties and Limitation of Liability.</p>
+<p>  a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO THE
+     EXTENT POSSIBLE, THE LICENSOR OFFERS THE LICENSED MATERIAL AS-IS
+     AND AS-AVAILABLE, AND MAKES NO REPRESENTATIONS OR WARRANTIES OF
+     ANY KIND CONCERNING THE LICENSED MATERIAL, WHETHER EXPRESS,
+     IMPLIED, STATUTORY, OR OTHER. THIS INCLUDES, WITHOUT LIMITATION,
+     WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR
+     PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS,
+     ACCURACY, OR THE PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT
+     KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES ARE NOT
+     ALLOWED IN FULL OR IN PART, THIS DISCLAIMER MAY NOT APPLY TO YOU.</p>
+<p>  b. TO THE EXTENT POSSIBLE, IN NO EVENT WILL THE LICENSOR BE LIABLE
+     TO YOU ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION,
+     NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT,
+     INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES,
+     COSTS, EXPENSES, OR DAMAGES ARISING OUT OF THIS PUBLIC LICENSE OR
+     USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR HAS BEEN
+     ADVISED OF THE POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR
+     DAMAGES. WHERE A LIMITATION OF LIABILITY IS NOT ALLOWED IN FULL OR
+     IN PART, THIS LIMITATION MAY NOT APPLY TO YOU.</p>
+<p>  c. The disclaimer of warranties and limitation of liability provided
+     above shall be interpreted in a manner that, to the extent
+     possible, most closely approximates an absolute disclaimer and
+     waiver of all liability.</p>
+<p>Section 6 -- Term and Termination.</p>
+<p>  a. This Public License applies for the term of the Copyright and
+     Similar Rights licensed here. However, if You fail to comply with
+     this Public License, then Your rights under this Public License
+     terminate automatically.</p>
+<p>  b. Where Your right to use the Licensed Material has terminated under
+     Section 6(a), it reinstates:</p>
+<p>       1. automatically as of the date the violation is cured, provided
+          it is cured within 30 days of Your discovery of the
+          violation; or</p>
+<p>       2. upon express reinstatement by the Licensor.</p>
+<p>     For the avoidance of doubt, this Section 6(b) does not affect any
+     right the Licensor may have to seek remedies for Your violations
+     of this Public License.</p>
+<p>  c. For the avoidance of doubt, the Licensor may also offer the
+     Licensed Material under separate terms or conditions or stop
+     distributing the Licensed Material at any time; however, doing so
+     will not terminate this Public License.</p>
+<p>  d. Sections 1, 5, 6, 7, and 8 survive termination of this Public
+     License.</p>
+<p>Section 7 -- Other Terms and Conditions.</p>
+<p>  a. The Licensor shall not be bound by any additional or different
+     terms or conditions communicated by You unless expressly agreed.</p>
+<p>  b. Any arrangements, understandings, or agreements regarding the
+     Licensed Material not stated herein are separate from and
+     independent of the terms and conditions of this Public License.</p>
+<p>Section 8 -- Interpretation.</p>
+<p>  a. For the avoidance of doubt, this Public License does not, and
+     shall not be interpreted to, reduce, limit, restrict, or impose
+     conditions on any use of the Licensed Material that could lawfully
+     be made without permission under this Public License.</p>
+<p>  b. To the extent possible, if any provision of this Public License is
+     deemed unenforceable, it shall be automatically reformed to the
+     minimum extent necessary to make it enforceable. If the provision
+     cannot be reformed, it shall be severed from this Public License
+     without affecting the enforceability of the remaining terms and
+     conditions.</p>
+<p>  c. No term or condition of this Public License will be waived and no
+     failure to comply consented to unless expressly agreed to by the
+     Licensor.</p>
+<p>  d. Nothing in this Public License constitutes or may be interpreted
+     as a limitation upon, or waiver of, any privileges and immunities
+     that apply to the Licensor or You, including from the legal
+     processes of any jurisdiction or authority.</p>
+<hr>
+<p>Creative Commons is not a party to its public
+licenses. Notwithstanding, Creative Commons may elect to apply one of
+its public licenses to material it publishes and in those instances
+will be considered the “Licensor.” The text of the Creative Commons
+public licenses is dedicated to the public domain under the CC0 Public
+Domain Dedication. Except for the limited purpose of indicating that
+material is shared under a Creative Commons public license or as
+otherwise permitted by the Creative Commons policies published at
+creativecommons.org/policies, Creative Commons does not authorize the
+use of the trademark "Creative Commons" or any other trademark or logo
+of Creative Commons without its prior written consent including,
+without limitation, in connection with any unauthorized modifications
+to any of its public licenses or any other arrangements,
+understandings, or agreements concerning use of licensed material. For
+the avoidance of doubt, this paragraph does not form part of the
+public licenses.</p>
+<p>Creative Commons may be contacted at creativecommons.org.</p></div>
+      </details>
+      <details class="license">
+        <summary>Home Dome code · MIT</summary>
+        <div tabindex="0" role="region" aria-label="Home Dome software terms"><p>The following license applies only to COGNiTiON’s original software code,
+including code embedded in index.html.</p>
+<p>Copyright (c) 2026 Cognition</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</p></div>
+      </details>
+      <details class="license">
+        <summary>Astronomy Engine · MIT<small>Don Cross</small></summary>
+        <div tabindex="0" role="region" aria-label="Astronomy Engine terms"><p>MIT License</p>
+<p>    Copyright (c) 2019-2023 Don Cross &lt;cosinekitty@gmail.com&gt;</p>
+<p>    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:</p>
+<p>    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.</p>
+<p>    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.</p></div>
+      </details>
+      <details class="license">
+        <summary>D3-Celestial data · BSD 3-Clause<small>Olaf Frohn</small></summary>
+        <div tabindex="0" role="region" aria-label="D3-Celestial terms"><p>Copyright (c) 2015, Olaf Frohn
+All rights reserved.</p>
+<p>Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:</p>
+<p>1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.</p>
+<p>2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.</p>
+<p>3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.</p>
+<p>THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p></div>
+      </details>
+      <small id="build-info"></small>
+    </details>
     <button id="done" type="submit">Done</button>
   </form>
 </dialog>
@@ -10278,9 +10713,14 @@ function instant(date,time,zone) {
   if(valid.length>1)throw Error(time+' occurs twice. Choose a time outside the clock change.');
   return wall-valid[0]*60000;
 }
-function localClock(ms,zone) {
+// Round in local wall time, including zones with a 15 or 45 minute offset.
+function halfHour(ms,zone){
+  const shift=offset(ms,zone)*60000;
+  return Math.ceil((ms+shift)/1800000)*1800000-shift;
+}
+function localClock(ms,zone,kids=false) {
   const {hour,minute}=parts(ms,zone);
-  return (+hour%12||12)+':'+minute+(+hour<12?' AM':' PM');
+  return (+hour%12||12)+(kids&&minute==='00'?'':':'+minute)+(+hour<12?' AM':' PM');
 }
 function observerFor(site) {
   return new A.Observer(site.lat,site.lon,site.elevation??0);
@@ -10289,11 +10729,13 @@ function crossing(site,start,until,angle){
   const hit=A.SearchAltitude(A.Body.Sun,observerFor(site),-1,new Date(start),(until-start)/86400000,angle);
   return hit&&+hit.date<until?+hit.date:null;
 }
-function resolvePreset(events,end,requested) {
+function resolvePreset(events,end,requested,kidsZone) {
   const minutes={};
   for(const [id,ms] of Object.entries(events)){
-    const value=ms===null?null:(id==='night'?Math.floor(ms/60000)+1:Math.ceil(ms/60000))*60000;
-    minutes[id]=value!==null&&value<end?value:null;
+    if(ms===null){minutes[id]=null;continue;}
+    const first=(id==='night'?Math.floor(ms/60000)+1:Math.ceil(ms/60000))*60000;
+    const value=kidsZone?halfHour(first,kidsZone):first;
+    minutes[id]=value<end?value:null;
   }
   const order=requested==='night'?['night','nautical','civil']:[requested];
   const applied=order.find(id=>minutes[id]!=null);
@@ -10301,7 +10743,7 @@ function resolvePreset(events,end,requested) {
   return {minutes,view:minutes[applied],applied};
 }
 
-function resolveEvening(date,time,site,when='night',weeks=2) {
+function resolveEvening(date,time,site,when='night',weeks=2,kids=false) {
   if(!/^20\d\d-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||datePlus(date,0)!==date)
     throw Error('Choose a date from 2000 through 2099.');
   if(!site.zone||!Number.isFinite(site.lon)||!Number.isFinite(site.lat)||Math.abs(site.lon)>180||Math.abs(site.lat)>90)
@@ -10310,27 +10752,34 @@ function resolveEvening(date,time,site,when='night',weeks=2) {
   const noon=instant(date,'12:00',zone),end=instant(datePlus(date,1),'00:00',zone);
   if(end<=noon)throw Error('Choose an evening with a valid local midnight.');
   const events=Object.fromEntries(Object.entries(thresholds).map(([id,a])=>[id,crossing(site,noon,end,a)]));
-  const dusk=events.civil, requested=time?'manual':when;
-  const timeOnly=dusk===null||Math.ceil(dusk/60000)*60000>=end;
+  const requested=time?'manual':when;
+  // Keep the solar crossings in events. Use the printed Kids times for the
+  // whole chart, including the start of each trail and automatic cut selection.
+  const civil=events.civil;
+  const start=civil===null?null:kids?halfHour(civil,zone):civil;
+  const timeOnly=start===null||Math.ceil(start/60000)*60000>=end;
   if(timeOnly&&!time)throw Error('No usable civil dusk. Set a manual evening time for a map without trails or change the date.');
-  const auto=timeOnly?{minutes:{}}:resolvePreset(events,end,time?'night':when);
+  const auto=timeOnly?{minutes:{}}:resolvePreset(events,end,time?'night':when,kids?zone:null);
   const view=time?instant(date,time,zone):auto.view,applied=time?'manual':auto.applied;
-  if(view<(timeOnly?noon:dusk)||view>=end)throw Error('Choose a local time from '+localClock(timeOnly?noon:Math.ceil(dusk/60000)*60000,zone)+' to midnight.');
+  const earliest=civil??noon;
+  if(view<earliest||view>=end)throw Error('Choose a local time from '+localClock(Math.ceil(earliest/60000)*60000,zone)+' to midnight.');
+  // A manual start between civil dusk and the first half-hour is valid.
+  const dusk=timeOnly?null:Math.min(start,view);
   const display=(ms,options)=>new Intl.DateTimeFormat('en-US',{timeZone:zone,...options}).format(ms);
   const refreshDate=datePlus(date,weeks*7);
   const info={
     place:site.name||'Local sky',date:display(view,{month:'short',day:'numeric',year:'numeric'}),
     long:display(view,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),
-    time:localClock(view,zone),choice:labels[applied],
+    time:localClock(view,zone,kids),choice:labels[applied],
     refresh:display(instant(refreshDate,'12:00',zone),{month:'short',day:'numeric'})
   };
-  const reason=timeOnly?'Time only. No civil dusk or trails.':requested!==applied?
-    'No night before midnight. Using '+info.choice.toLowerCase()+' at '+info.time+'.':'';
+  const reason=timeOnly?'Time only. No usable dusk for trails.':requested!==applied?
+    (kids&&events.night!==null?'Night rounds to midnight. ':'No night before midnight. ')+'Using '+info.choice.toLowerCase()+' at '+info.time+'.':'';
   const offsets=Object.fromEntries(Object.entries({...events,view,end}).map(([id,ms])=>[id,ms===null?null:offset(ms,zone)]));
-  return {date,site,events,offsets,dusk,view,end,requested,applied,minutes:auto.minutes,timeOnly,reason,info,refreshDate};
+  return {date,site,kids,events,offsets,dusk,view,end,requested,applied,minutes:auto.minutes,timeOnly,reason,info,refreshDate};
 }
 
-return {beulah,thresholds,localDate,datePlus,offset,instant,localClock,observerFor,crossing,resolvePreset,resolveEvening};
+return {beulah,thresholds,localDate,datePlus,offset,instant,halfHour,localClock,observerFor,crossing,resolvePreset,resolveEvening};
 })();
 const m6 = (() => {
 const A = m2;
@@ -10379,9 +10828,9 @@ const {bodies,bodyAt,brightness} = m6;
 
 const site=beulah;
 function today(ms=Date.now(),place=site){return localDate(ms,place.zone);}
-function clock(ms,place=site){return localClock(ms,place.zone);}
-function evening(date,time='',place=site,when='night',weeks=2){
-  return resolveEvening(date,time,place,when,weeks);
+function clock(ms,place=site,kids=false){return localClock(ms,place.zone,kids);}
+function evening(date,time='',place=site,when='night',weeks=2,kids=false){
+  return resolveEvening(date,time,place,when,weeks,kids);
 }
 
 const unit = stars.map(star=>{
@@ -10402,7 +10851,7 @@ function positionSet(ms,ids,place=site) {
   return results;
 }
 function observation(date,time='',options={}) {
-  const session=evening(date,time,options.site,options.when,options.weeks);
+  const session=evening(date,time,options.site,options.when,options.weeks,options.kids);
   const positions=positionSet(session.view,null,session.site);
   const bodyIds=bodies.filter(id=>!options.disabled?.includes(id));
   for(const id of bodies){
@@ -10793,20 +11242,24 @@ function geometry(inset=.25, rim=style.rim) {
   return {cx:425,cy:425,cut:850,R,rim,ring:R-rim/2,sky:R-rim};
 }
 
-function fit(text, size, width, weight=700) {
+function textWidth(text, size, weight=700) {
   const context = document.createElement('canvas').getContext('2d');
   context.font = weight+' '+size+'px "Segoe UI",sans-serif';
-  return Math.min(size,size*width/Math.max(1,context.measureText(text).width));
+  return context.measureText(text).width;
+}
+function fit(text, size, width, weight=700) {
+  return Math.min(size,size*width/Math.max(1,textWidth(text,size,weight)));
 }
 function point(alt, az, radius) {
   const r = radius*(1-alt/90), a = az*Math.PI/180;
   return {x:425+r*Math.sin(a), y:425+r*Math.cos(a)};
 }
 
-return {style,geometry,fit,point};
+return {style,geometry,textWidth,fit,point};
 })();
 const m13 = (() => {
 const {positionSet,clock} = m7;
+const {halfHour} = m5;
 const {tracks,laterSky} = m8;
 const {pieces,linePath} = m0;
 const {project,links,starIcon} = m1;
@@ -10840,6 +11293,10 @@ function trails(model,frame,settings) {
   const other=settings.dusk?view:dusk;
   let ribbons='',dots='',marks='',ghost='',shadow='';
   const rises=[];
+  const upBy=ms=>{
+    const t=model.kids?halfHour(ms,model.site.zone):Math.ceil(ms/60000)*60000;
+    return t>=end?'midnight':clock(t,model.site,model.kids);
+  };
   const occupied=[];
   const tight=new Set(model.groups.filter(g=>g.kind==='cluster').flatMap(g=>g.ids));
   for(const {run,id} of paths) {
@@ -10848,7 +11305,7 @@ function trails(model,frame,settings) {
     const clear=p=>(!current||Math.hypot(p.x-current.x,p.y-current.y)>12)&&isClear(p,bold,11)&&isClear(p,endpoints,8);
     if(model.bodyIds.includes(id)&&a.ms>view&&b.ms===end&&b.alt>8){
       const first=Math.ceil(a.ms/60000)*60000;
-      if(first<end)rises.push({label:id+' · rises '+clock(first,model.site),points:[run[Math.floor(run.length*.64)]]});
+      if(first<end)rises.push({label:id+(model.kids?' · up by ':' · rises ')+upBy(first),points:[run[Math.floor(run.length*.64)]]});
     }
     if(Math.hypot(a.x-b.x,a.y-b.y)<3)continue;
     const line=linePath(run,frame);
@@ -10883,7 +11340,7 @@ function trails(model,frame,settings) {
     const rising=project(positionSet(arrival,null,model.site),frame);
     ghost+=`<path d="${links([late],rising,frame)}" stroke="#628ca5"/>`;
     const mid=project(positionSet(Math.round((arrival+end)/2),null,model.site),frame);
-    cue={label:late.name+' · all up by '+clock(Math.ceil(arrival/60000)*60000,model.site),points:late.ids.map(id=>mid[id])};
+    cue={label:late.name+' · all up by '+upBy(arrival),points:late.ids.map(id=>mid[id])};
   }
   const svg=`<defs><clipPath id="visible-sky"><circle cx="425" cy="425" r="${frame.sky}"/></clipPath></defs>
   <g clip-path="url(#visible-sky)" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -10900,16 +11357,18 @@ function trails(model,frame,settings) {
 function key(model,settings) {
   const x=Math.max(27,settings.inset*100);
   if(model.timeOnly)return '<text x="'+x+'" y="795" font-size="16">Look '+model.info.time+' · No trails</text>';
-  const symbol=(p,isDusk)=>isDusk===settings.dusk?starIcon(p.x,p.y,7.2):diamond(p);
-  const rows=[
-    [symbol({x:7,y:0},true),'Dusk '+clock(model.dusk,model.site)],
-    [symbol({x:7,y:22},false),'Look '+model.info.time],
-    [endMark({x:7,y:44}),'Midnight']
-  ];
-  return `<g transform="translate(${x} 754)" font-size="14" font-weight="700" fill="#003845">
+  const symbol=(p,isDusk)=>isDusk===Boolean(settings.dusk)?starIcon(p.x,p.y,7.2):diamond(p);
+  const rows=[];
+  const add=(shape,label)=>rows.push([shape({x:7,y:rows.length*22}),label]);
+  const same=model.view===model.dusk;
+  if(!same)add(p=>symbol(p,true),'Dusk '+clock(model.dusk,model.site,model.kids));
+  const title=model.kids&&model.applied==='night'?'Night':same&&model.applied==='civil'?'Dusk':'Look';
+  add(p=>same?starIcon(p.x,p.y,7.2):symbol(p,false),title+' '+model.info.time);
+  add(endMark,'Midnight');
+  return `<g id="time-key" transform="translate(${x} ${754+(3-rows.length)*22})" font-size="14" font-weight="700" fill="#003845">
     ${rows.map(([shape,text],i)=>shape+`<text x="21" y="${i*22+5}">${text}</text>`).join('')}
     <defs><linearGradient id="ramp">${stops.map((c,i)=>`<stop offset="${i/4}" stop-color="${color(i/4)}"/>`).join('')}</linearGradient></defs>
-    <rect y="58" width="122" height="8" rx="4" fill="url(#ramp)"/>
+    <rect y="${rows.length*22-8}" width="122" height="8" rx="4" fill="url(#ramp)"/>
   </g>`;
 }
 
@@ -10919,8 +11378,14 @@ const m14 = (() => {
 const {polar,pointText} = m0;
 const {stopRadius} = m9;
 
-function scissors(){
-  return '<g stroke="#102839" stroke-width="2.3" fill="white" stroke-linejoin="round"><circle cx="-6" cy="-8" r="4.8"/><circle cx="6" cy="-8" r="4.8"/><path d="M-3-4 7 12 1 8 -3-4M3-4 -7 12 -1 8 3-4" fill="#cddfe5" stroke-width="1.6"/></g>';
+// The blade's flat edge follows x=0. Mirror the handle onto the strip for
+// horizontal cuts. The uncut side of the line stays clear on both diagrams.
+function scissors(across=false){
+  return `<g class="half-scissors" transform="scale(${across?-1:1} 1)" stroke="#112b3c" stroke-linejoin="round">
+    <path d="M1 15V-1L6-7 9-5 5 1Q5 8 1 15Z" stroke-width="1.7" fill="#d4e8eb"/>
+    <ellipse cx="8.6" cy="-8.6" rx="5.9" ry="5.3" stroke-width="2.8" fill="white"/>
+    <circle cx="2.8" cy="0" r="1.2" fill="white" stroke-width="1"/>
+  </g>`;
 }
 function tape(){
   return '<path d="M-20-10H20L17-5 20 0 17 5 20 10H-20L-17 5-20 0-17-5Z" fill="#ffdf87" stroke="#154456" stroke-width="1.7"/>';
@@ -10938,7 +11403,7 @@ function mini(f,step) {
   const turn=180-f.bearing;
   const first=`<rect x="-34" y="33" width="68" height="15" fill="#c1f2f2" stroke-width="1.5"/>
     <path d="M-49 33H41" stroke="#17313d" stroke-width="2.5" stroke-dasharray="5 4"/>
-    <g transform="translate(-47 33) rotate(-90) scale(.85)">${scissors()}</g>`;
+    <g transform="translate(-47 33) rotate(-90) scale(.85)">${scissors(true)}</g>`;
   const second=`${cut}<g transform="translate(${pointText(tip)}) rotate(${turn}) scale(.87)">${scissors()}</g>
     <g transform="rotate(${turn})"><path d="M14-24v17m-5-6 5 6 5-6" fill="none" stroke="#007987" stroke-width="2.7"/></g>`;
   const join=folded?`<path d="M-19-31Q0-48 18-31m-10-1 10 1-2-10" stroke="#007582" stroke-width="2.8" fill="none"/>`:'';
@@ -10949,23 +11414,22 @@ function mini(f,step) {
 }
 function card(settings,f) {
   if(!f.delta)return '<text x="425" y="955" text-anchor="middle" font-size="24">Flat reference · Leave this sheet uncut.</text>';
-  const captions=['Cut off this strip.','Cut to Center.',f.delta===90?'Put A over B. Tape.':'Match the ticks. Tape.'];
+  const left=Math.max(40,Math.ceil(425-f.R)+16);
+  const captions=['Cut off this strip.','Cut to the dot.',f.delta===90?'Put A over B. Tape.':'Match the ticks. Tape.'];
   return `<g id="assembly" fill="#003845">
-    <path id="crosscut" d="M52 850H826" stroke="#152331" stroke-dasharray="11 7" stroke-width="2.2"/>
-    <g transform="translate(38 850) rotate(-90)">${scissors()}</g>
-    <text x="40" y="893" font-size="27" font-weight="800">Make a Home Dome</text>
-    <text x="808" y="891" text-anchor="end" font-size="15" font-weight="650">Keep the square.</text>
+    <path id="crosscut" d="M${left+15} 850H${850-Math.max(25,425-f.R)}" stroke="#152331" stroke-dasharray="11 7" stroke-width="2.2"/>
+    <g transform="translate(${left} 850) rotate(-90)">${scissors(true)}</g>
+    <text x="40" y="896" font-size="27" font-weight="800">Make a Home Dome</text>
+    <text x="808" y="894" text-anchor="end" font-size="15" font-weight="650">Keep the square.</text>
     <g text-anchor="middle">${captions.map((caption,i)=>`
-      <g transform="translate(${157+i*265} 947)">
-        ${mini(f,i+1)}
-        <circle cx="-101" cy="69" r="13" fill="#007783"/>
-        <text x="-101" y="75" font-size="17" fill="white" font-weight="800">${i+1}</text>
-        <text x="10" y="75" font-size="17.5" font-weight="700">${caption}</text>
+      <g transform="translate(${157+i*265} 962)">
+        <g transform="scale(1.15)">${mini(f,i+1)}</g>
+        <circle cx="-101" cy="77" r="14" fill="#007783"/>
+        <text x="-101" y="83" font-size="17" fill="white" font-weight="800">${i+1}</text>
+        <text x="10" y="83" font-size="18" font-weight="700">${caption}</text>
       </g>`).join('')}</g>
-    <path d="M290 916V990M555 916V990" stroke="#6eb8be" stroke-width="1.6" stroke-dasharray="3 4"/>
-    ${settings.writing?`<g font-size="18" font-weight="700"><text x="40" y="1058">Name</text><text x="559" y="1058">Date</text>
-      <path d="M105 1059H512M615 1059H810" stroke="#244550" stroke-width="1.6"/></g>`:''}
-    ${settings.ruler?`<path d="M418 877v16m0-8h100m0-8v16" stroke="black" fill="none" stroke-width="2"/><text x="526" y="891" font-size="15">1 in · ${settings.overlap}°</text>`:''}
+    <path d="M290 920V1011M555 920V1011" stroke="#6eb8be" stroke-width="1.6" stroke-dasharray="3 4"/>
+    ${settings.ruler?`<path d="M418 880v16m0-8h100m0-8v16" stroke="black" fill="none" stroke-width="2"/><text x="526" y="894" font-size="15">1 in · ${settings.overlap}°</text>`:''}
   </g>`;
 }
 function slit(f) {
@@ -10982,15 +11446,20 @@ function slit(f) {
     <path d="${cut}" stroke="#172533" stroke-width="2.5" stroke-dasharray="10 7"/>
     <path d="${marks}" stroke="white" stroke-width="6"/><path d="${marks}" stroke="#112433" stroke-width="2.3"/>
     ${folded?'':badge(g.a,b,'A')+badge(g.b,f.lip,'B')}
-    <g transform="translate(${xy(g.scissors)}) rotate(${180-b})"><circle r="15" fill="white"/>${scissors()}</g>
-    <g transform="translate(${xy(g.cut)})"><text y="5" font-size="15" font-weight="750" stroke="white" stroke-width="4" paint-order="stroke">Cut here</text></g>
+    <g transform="translate(${xy(g.scissors)}) rotate(${180-b})">${scissors()}</g>
+    <g transform="translate(${xy(g.cut)})"><text y="5" font-size="15" font-weight="750" stroke="white" stroke-width="4" paint-order="stroke">Start here</text></g>
     ${folded?`<path d="M${xy(g.tape)}L${xy(polar(f.lip,f.R-16))}" stroke="#154456" stroke-width="1.8"/>`:''}
     <g transform="translate(${xy(g.tape)}) rotate(-9)">${tape()}<text y="4" font-size="12" font-weight="800">Tape</text></g>
     <g transform="translate(425 425) rotate(${180-b})"><path d="M-6-45 0-36 6-45" stroke="#101c29" stroke-width="3" fill="none"/></g>
     <g id="stop" transform="translate(425 425)">
       <circle r="${stopRadius}" stroke="white" fill="#090f14" stroke-width="3"/>
-      <g transform="rotate(${180-b})" stroke="white" stroke-width="2.5"><path d="M0-25V0" stroke-dasharray="5 5"/><circle r="2.5" fill="white"/></g>
-      <text y="15" fill="white" font-size="12" font-weight="750">Center</text>
+      <g transform="rotate(${180-b})" stroke="white" stroke-width="2.5"><path d="M0-25V0" stroke-dasharray="5 5"/><circle r="3.5" fill="white"/></g>
+      ${folded?`<g id="cut-caption">
+        <path d="M45-50L18-17 63-48" fill="#091923" stroke="white" stroke-width="3"/>
+        <rect x="30" y="-78" width="100" height="32" rx="12" fill="#091923"/>
+        <text x="80" y="-56.5" fill="white" font-size="16" font-weight="750">Cut to Here</text>
+      </g>`:`<defs><path id="stop-arc" d="M-18-6A19 19 0 1 0 18-6"/></defs>
+      <text fill="white" font-size="11.5" font-weight="800"><textPath href="#stop-arc" startOffset="50%">Cut to Here</textPath></text>`}
     </g>
   </g>`;
 }
@@ -11282,31 +11751,103 @@ function drawSky(model,frame,settings,report={}) {
 return {drawSky};
 })();
 const m19 = (() => {
-const build = {version: 'V0.1.0', preview: '2A.4', modified: '2026-12-19'};
+// Set stage to 'alpha', 'beta' or 'release', then run node tools/build.mjs.
+const build = {version: 'V0.1.3', preview: '2A.4', modified: '2026-12-19', stage: 'alpha'};
 
-return {build};
+function releaseInfo({version,preview,modified,stage}) {
+  const badges = {
+    alpha: {label:'Alpha', fill:'#83ceff', ink:'#072f52'},
+    beta: {label:'Beta', fill:'#90e6ae', ink:'#0a4029'},
+    release: null
+  };
+  if (!Object.hasOwn(badges,stage)) throw Error("Use 'alpha', 'beta' or 'release' for the build stage.");
+  const badge = badges[stage];
+  return {
+    badge,
+    about: [version,badge?.label,badge && 'Preview '+preview,'Updated '+modified].filter(Boolean).join(' · '),
+    stamp: [version,badge && preview,modified,'CC BY-NC 4.0'].filter(Boolean).join(' · ')
+  };
+}
+
+const release = releaseInfo(build);
+
+return {build,releaseInfo,release};
 })();
 const m20 = (() => {
+// Measurements run along the diagonal from the upper-left corner, in 0.01 inches.
+function sheetTitle(signature,frame,badge) {
+  const inset=Math.max(27,425-frame.R);
+  const top=frame.delta===90 ? Math.min(107,frame.R===425?94:inset+69) : Math.max(83,inset+59);
+  if(!badge)return signature.replace('<svg','<svg x="-100" y="'+top+'" width="200" height="81"');
+
+  // Fit the title, designer credit and label between A and the outside of the rim.
+  // The widest letters start 56 units above the side margins on this diagonal.
+  // Keep the 93-unit block at least 4 units from the rim, including borderless.
+  const y=Math.max(top,(425-frame.R)*Math.SQRT2+56);
+  const rim=425*Math.SQRT2-frame.R;
+  const scale=Math.min(1,(rim-y-4)/93);
+  return `<g transform="translate(0 ${y}) scale(${scale})">
+    ${signature.replace('<svg','<svg x="-85" y="0" width="170" height="68.85"')}
+    <g id="sheet-stage" fill="${badge.ink}">
+      <rect x="-35" y="73" width="70" height="19" rx="9.5" fill="${badge.fill}" stroke="${badge.ink}" stroke-width="1.4"/>
+      <text x="0.6" y="87.5" text-anchor="middle" font-size="14" font-weight="850" letter-spacing="1.2">${badge.label.toUpperCase()}</text>
+    </g>
+  </g>`;
+}
+
+return {sheetTitle};
+})();
+const m21 = (() => {
 const {chooseCuts} = m9;
 const {polar,pointText,turn} = m0;
 const {key,futureMark} = m13;
 const {slit,card} = m14;
 const {drawSky} = m18;
-const {build} = m19;
-const {geometry,style,fit} = m12;
+const {release} = m19;
+const {sheetTitle} = m20;
+const {geometry,style,fit,textWidth} = m12;
 
 const artwork={pines:"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 100\" fill=\"#102c35\" role=\"img\" aria-label=\"Michigan pines\">\n  <polygon data-form=\"ground\" points=\"0,100 0,95 10,94 20,93 30,93 40,94 50,95 60,96 70,95 80,94 90,93 100,93 110,94 120,95 130,95 140,94 150,94 160,94 170,94 180,94 190,94 200,94 210,94 220,94 230,94 240,95 250,95 260,94 270,93 280,93 290,94 300,95 310,95 320,95 330,94 340,93 350,93 360,94 370,96 380,96 390,95 400,93 410,92 420,93 430,94 440,96 450,96 460,95 470,93 480,92 490,93 500,95 510,96 520,97 530,95 540,93 550,92 560,93 570,95 580,97 590,97 600,95 600,100\"/>\n  <polygon data-form=\"pine\" points=\"12,75 17,82 14,82 20,87 15,86 22,92 16,91 13,92 13,95 11,95 11,92 8,91 2,92 9,86 4,87 10,82 7,82\"/>\n  <polygon data-form=\"pine\" points=\"30,58 37,71 33,70 41,80 35,79 44,89 36,88 32,88 32,95 28,95 28,88 24,88 16,89 25,79 19,80 27,70 23,71\"/>\n  <polygon data-form=\"pine\" points=\"51,36 60,58 55,56 64,73 57,70 68,88 58,85 53,86 53,97 49,97 49,86 44,85 34,88 45,70 38,73 47,56 42,58\"/>\n  <polygon data-form=\"pine\" points=\"69,62 75,75 72,73 78,83 73,82 81,92 74,90 71,91 71,97 67,97 67,91 64,90 57,92 65,82 60,83 66,73 63,75\"/>\n  <polygon data-form=\"pine\" points=\"98,35 107,57 102,54 112,72 104,69 116,86 106,83 101,84 101,95 95,95 95,84 90,83 80,86 92,69 84,72 94,54 89,57\"/>\n  <polygon data-form=\"pine\" points=\"118,0 130,35 123,31 135,59 125,54 141,82 128,78 121,79 121,97 115,97 115,79 108,78 96,82 111,54 101,59 113,31 106,35\"/>\n  <polygon data-form=\"pine\" points=\"140,47 148,65 143,63 151,77 145,75 155,89 146,87 142,88 142,96 138,96 138,88 134,87 125,89 135,75 129,77 137,63 132,65\"/>\n  <polygon data-form=\"pine\" points=\"164,28 173,53 168,50 177,69 170,66 182,86 172,83 167,84 167,96 161,96 161,84 156,83 147,86 158,66 151,69 160,50 155,53\"/>\n  <polygon data-form=\"pine\" points=\"190,56 197,71 193,69 200,81 194,79 203,90 196,89 192,89 192,96 188,96 188,89 184,89 177,90 186,79 180,81 187,69 183,71\"/>\n  <polygon data-form=\"pine\" points=\"208,70 213,79 210,78 216,86 211,85 219,92 213,91 210,91 210,96 206,96 206,91 203,91 198,92 205,85 200,86 206,78 203,79\"/>\n  <polygon data-form=\"pine\" points=\"225,45 233,64 228,61 237,76 230,74 241,88 232,86 227,87 227,96 223,96 223,87 218,86 210,88 220,74 213,76 222,61 217,64\"/>\n  <polygon data-form=\"pine\" points=\"248,68 253,78 250,77 256,85 251,84 258,92 252,91 249,92 249,97 247,97 247,92 244,91 238,92 245,84 240,85 246,77 243,78\"/>\n  <polygon data-form=\"pine\" points=\"261,51 267,67 263,65 269,78 265,76 272,89 266,87 263,88 263,96 259,96 259,88 256,87 250,89 257,76 253,78 259,65 255,67\"/>\n  <polygon data-form=\"pine\" points=\"340,61 346,73 342,72 348,81 344,80 351,90 345,88 342,89 342,95 338,95 338,89 335,88 329,90 336,80 332,81 338,72 334,73\"/>\n  <polygon data-form=\"pine\" points=\"356,34 364,56 360,54 368,71 361,69 372,86 363,84 358,85 358,96 354,96 354,85 349,84 340,86 351,69 344,71 352,54 348,56\"/>\n  <polygon data-form=\"pine\" points=\"378,65 384,77 381,76 387,85 382,84 390,93 383,92 380,92 380,98 376,98 376,92 373,92 367,93 374,84 369,85 375,76 372,77\"/>\n  <polygon data-form=\"pine\" points=\"405,36 413,57 409,55 417,71 410,69 422,86 412,83 407,84 407,95 403,95 403,84 398,83 389,86 400,69 393,71 401,55 397,57\"/>\n  <polygon data-form=\"pine\" points=\"424,9 435,40 429,36 441,61 431,57 446,82 433,79 427,80 427,95 421,95 421,80 415,79 402,82 417,57 407,61 419,36 413,40\"/>\n  <polygon data-form=\"pine\" points=\"449,51 455,68 452,66 458,80 453,78 461,91 454,89 451,90 451,98 447,98 447,90 444,89 437,91 445,78 440,80 446,66 443,68\"/>\n  <polygon data-form=\"pine\" points=\"466,39 475,60 470,57 480,73 472,71 484,87 474,85 469,85 469,96 463,96 463,85 458,85 448,87 460,71 452,73 462,57 457,60\"/>\n  <polygon data-form=\"pine\" points=\"503,19 514,47 508,44 519,67 510,63 524,86 512,82 506,83 506,97 500,97 500,83 494,82 483,86 496,63 487,67 498,44 492,47\"/>\n  <polygon data-form=\"pine\" points=\"529,56 536,71 532,69 539,81 533,79 542,91 535,89 531,90 531,97 527,97 527,90 523,89 516,91 525,79 519,81 526,69 522,71\"/>\n  <polygon data-form=\"pine\" points=\"546,37 554,58 549,55 558,71 551,69 562,85 553,83 548,84 548,94 544,94 544,84 539,83 531,85 541,69 534,71 543,55 538,58\"/>\n  <polygon data-form=\"pine\" points=\"567,53 573,69 570,67 576,79 571,77 580,90 572,88 569,88 569,96 565,96 565,88 562,88 555,90 563,77 558,79 564,67 561,69\"/>\n  <polygon data-form=\"pine\" points=\"588,72 593,82 590,81 596,88 591,87 598,95 592,94 589,94 589,99 587,99 587,94 584,94 578,95 585,87 580,88 586,81 583,82\"/>\n</svg>",mixed:"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 100\" fill=\"#102c35\" role=\"img\" aria-label=\"Mixed hardwoods and pines\">\n  <polygon data-form=\"ground\" points=\"0,100 0,95 10,94 20,93 30,93 40,94 50,95 60,96 70,95 80,94 90,93 100,93 110,94 120,95 130,95 140,94 150,94 160,94 170,94 180,94 190,94 200,94 210,94 220,94 230,94 240,95 250,95 260,94 270,93 280,93 290,94 300,95 310,95 320,95 330,94 340,93 350,93 360,94 370,96 380,96 390,95 400,93 410,92 420,93 430,94 440,96 450,96 460,95 470,93 480,92 490,93 500,95 510,96 520,97 530,95 540,93 550,92 560,93 570,95 580,97 590,97 600,95 600,100\"/>\n  <polygon data-form=\"pine\" points=\"12,75 17,82 14,82 20,87 15,86 22,92 16,91 13,92 13,95 11,95 11,92 8,91 2,92 9,86 4,87 10,82 7,82\"/>\n  <polygon data-form=\"pine\" points=\"30,58 37,71 33,70 41,80 35,79 44,89 36,88 32,88 32,95 28,95 28,88 24,88 16,89 25,79 19,80 27,70 23,71\"/>\n  <polygon data-form=\"trunk\" points=\"48,97 49,65 32,51 51,63 70,53 54,69 55,97\"/>\n  <polygon data-form=\"oak\" points=\"75,51 75,48 74,46 72,44 71,41 68,40 66,39 64,37 64,33 62,30 58,31 55,33 52,33 50,32 47,31 44,31 41,32 38,33 36,35 35,38 35,41 33,42 29,43 26,45 27,48 30,51 30,53 30,56 30,58 31,61 32,63 33,66 36,68 40,67 43,67 45,69 46,72 49,73 52,72 55,70 58,69 60,69 62,67 65,66 68,65 72,64 72,61 70,58 70,55 72,53\"/>\n  <polygon data-form=\"pine\" points=\"98,35 107,57 102,54 112,72 104,69 116,86 106,83 101,84 101,95 95,95 95,84 90,83 80,86 92,69 84,72 94,54 89,57\"/>\n  <polygon data-form=\"pine\" points=\"118,0 130,35 123,31 135,59 125,54 141,82 128,78 121,79 121,97 115,97 115,79 108,78 96,82 111,54 101,59 113,31 106,35\"/>\n  <polygon data-form=\"trunk\" points=\"137,96 138,70 123,59 140,68 157,60 143,74 144,96\"/>\n  <polygon data-form=\"oak\" points=\"161,59 161,56 160,54 159,52 158,50 155,49 153,48 152,46 151,43 150,41 147,41 143,43 141,44 139,42 136,41 134,42 131,43 129,43 127,45 126,47 126,50 124,51 120,52 118,54 119,56 121,59 122,60 121,63 122,65 123,67 123,69 124,71 127,72 130,72 133,72 134,74 136,76 139,77 141,76 144,75 146,74 148,73 150,72 152,71 155,71 158,70 159,67 157,64 157,62 159,61\"/>\n  <polygon data-form=\"pine\" points=\"190,56 197,71 193,69 200,81 194,79 203,90 196,89 192,89 192,96 188,96 188,89 184,89 177,90 186,79 180,81 187,69 183,71\"/>\n  <polygon data-form=\"pine\" points=\"208,70 213,79 210,78 216,86 211,85 219,92 213,91 210,91 210,96 206,96 206,91 203,91 198,92 205,85 200,86 206,78 203,79\"/>\n  <polygon data-form=\"pine\" points=\"225,45 233,64 228,61 237,76 230,74 241,88 232,86 227,87 227,96 223,96 223,87 218,86 210,88 220,74 213,76 222,61 217,64\"/>\n  <polygon data-form=\"pine\" points=\"248,68 253,78 250,77 256,85 251,84 258,92 252,91 249,92 249,97 247,97 247,92 244,91 238,92 245,84 240,85 246,77 243,78\"/>\n  <polygon data-form=\"pine\" points=\"261,51 267,67 263,65 269,78 265,76 272,89 266,87 263,88 263,96 259,96 259,88 256,87 250,89 257,76 253,78 259,65 255,67\"/>\n  <polygon data-form=\"trunk\" points=\"353,96 354,64 338,50 356,62 374,52 359,68 360,96\"/>\n  <polygon data-form=\"oak\" points=\"378,50 379,47 377,44 376,42 375,40 372,38 370,37 369,35 368,31 366,28 363,29 360,31 357,31 355,30 352,29 349,29 347,30 344,31 342,33 341,36 341,39 339,40 335,42 333,44 334,47 336,50 337,52 336,55 337,57 338,60 338,62 339,65 342,67 345,66 348,66 350,68 352,71 355,73 357,71 360,69 362,69 365,68 367,66 369,65 372,65 375,63 376,60 374,57 374,54 376,52\"/>\n  <polygon data-form=\"pine\" points=\"378,65 384,77 381,76 387,85 382,84 390,93 383,92 380,92 380,98 376,98 376,92 373,92 367,93 374,84 369,85 375,76 372,77\"/>\n  <polygon data-form=\"pine\" points=\"405,36 413,57 409,55 417,71 410,69 422,86 412,83 407,84 407,95 403,95 403,84 398,83 389,86 400,69 393,71 401,55 397,57\"/>\n  <polygon data-form=\"pine\" points=\"424,9 435,40 429,36 441,61 431,57 446,82 433,79 427,80 427,95 421,95 421,80 415,79 402,82 417,57 407,61 419,36 413,40\"/>\n  <polygon data-form=\"pine\" points=\"449,51 455,68 452,66 458,80 453,78 461,91 454,89 451,90 451,98 447,98 447,90 444,89 437,91 445,78 440,80 446,66 443,68\"/>\n  <polygon data-form=\"pine\" points=\"466,39 475,60 470,57 480,73 472,71 484,87 474,85 469,85 469,96 463,96 463,85 458,85 448,87 460,71 452,73 462,57 457,60\"/>\n  <polygon data-form=\"trunk\" points=\"500,97 501,56 480,39 503,54 526,42 506,62 507,97\"/>\n  <polygon data-form=\"oak\" points=\"532,39 532,36 530,33 529,30 527,27 524,25 521,24 519,22 518,17 516,14 512,14 508,17 505,18 501,16 498,14 494,15 491,16 488,17 485,20 484,23 484,27 481,28 476,30 473,32 475,36 477,39 478,42 478,45 478,49 479,51 480,55 481,58 485,60 489,59 493,59 495,61 498,66 501,67 505,65 508,63 511,62 514,61 517,59 520,58 524,57 528,56 529,52 526,48 526,45 528,42\"/>\n  <polygon data-form=\"pine\" points=\"546,37 554,58 549,55 558,71 551,69 562,85 553,83 548,84 548,94 544,94 544,84 539,83 531,85 541,69 534,71 543,55 538,58\"/>\n  <polygon data-form=\"trunk\" points=\"564,96 565,73 553,63 567,71 581,64 570,76 571,96\"/>\n  <polygon data-form=\"oak\" points=\"584,63 585,61 584,59 583,57 582,55 580,54 578,53 577,52 576,49 575,47 572,47 570,49 568,49 566,48 564,47 562,47 560,48 558,49 556,50 556,53 555,55 554,56 551,57 549,58 550,61 551,63 552,64 552,66 552,68 553,70 553,72 554,74 556,75 559,75 561,74 562,76 564,79 566,80 568,79 570,77 572,77 574,76 575,75 577,74 580,74 582,73 583,71 581,68 581,66 582,64\"/>\n  <polygon data-form=\"pine\" points=\"588,72 593,82 590,81 596,88 591,87 598,95 592,94 589,94 589,99 587,99 587,94 584,94 578,95 585,87 580,88 586,81 583,82\"/>\n</svg>",woodland:"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 100\" fill=\"#102c35\" role=\"img\" aria-label=\"Woodland with a deer\">\n  <polygon data-form=\"ground\" points=\"0,100 0,95 10,94 20,93 30,93 40,94 50,95 60,96 70,95 80,94 90,93 100,93 110,94 120,95 130,95 140,94 150,94 160,94 170,94 180,94 190,94 200,94 210,94 220,94 230,94 240,95 250,95 260,94 270,93 280,93 290,94 300,95 310,95 320,95 330,94 340,93 350,93 360,94 370,96 380,96 390,95 400,93 410,92 420,93 430,94 440,96 450,96 460,95 470,93 480,92 490,93 500,95 510,96 520,97 530,95 540,93 550,92 560,93 570,95 580,97 590,97 600,95 600,100\"/>\n  <polygon data-form=\"hill\" points=\"0,100 0,95 62,84 103,89 157,77 208,90 245,86 317,97 391,85 441,91 514,80 600,96 600,100\"/>\n  <polygon data-form=\"pine\" points=\"81,55 86,67 83,65 88,75 84,73 90,82 85,80 92,90 86,88 83,88 83,96 79,96 79,88 76,88 71,90 77,80 72,82 78,73 74,75 79,65 76,67\"/>\n  <polygon data-form=\"pine\" points=\"131,36 136,54 133,52 138,66 134,63 140,77 135,74 142,88 136,85 133,86 133,97 129,97 129,86 126,85 121,88 127,74 122,77 128,63 124,66 129,52 126,54\"/>\n  <polygon data-form=\"pine\" points=\"187,61 192,72 189,70 194,78 190,77 196,85 191,83 198,91 192,90 189,90 189,97 185,97 185,90 182,90 177,91 183,83 178,85 184,77 180,78 185,70 182,72\"/>\n  <polygon data-form=\"pine\" points=\"347,55 352,67 349,65 354,74 350,73 356,82 351,80 358,89 352,87 349,88 349,95 345,95 345,88 342,87 337,89 343,80 338,82 344,73 340,74 345,65 342,67\"/>\n  <polygon data-form=\"pine\" points=\"396,46 401,61 398,59 403,70 399,68 405,79 400,77 407,88 401,86 398,87 398,96 394,96 394,87 391,86 386,88 392,77 387,79 393,68 389,70 394,59 391,61\"/>\n  <polygon data-form=\"pine\" points=\"492,57 497,68 494,67 499,75 495,74 501,82 496,81 503,89 497,88 494,88 494,95 490,95 490,88 487,88 482,89 488,81 483,82 489,74 485,75 490,67 487,68\"/>\n  <polygon data-form=\"pine\" points=\"561,61 566,71 563,70 568,77 564,76 570,84 565,82 572,90 566,88 563,89 563,95 559,95 559,89 556,88 551,90 557,82 552,84 558,76 554,77 559,70 556,71\"/>\n  <polygon data-form=\"deer\" points=\"210,90 213,65 209,53 207,46 214,49 227,50 236,48 244,33 241,26 248,29 254,25 253,31 260,35 260,38 250,38 245,54 240,62 241,90 237,90 235,62 218,62 214,90\"/>\n  <polygon data-form=\"pine\" points=\"12,75 17,81 14,80 18,85 15,84 20,89 16,88 22,92 16,91 13,92 13,95 11,95 11,92 8,91 2,92 8,88 4,89 9,84 6,85 10,80 7,81\"/>\n  <polygon data-form=\"pine\" points=\"30,58 36,69 33,67 39,76 34,74 41,83 35,81 44,89 36,88 32,88 32,95 28,95 28,88 24,88 16,89 25,81 19,83 26,74 21,76 27,67 24,69\"/>\n  <polygon data-form=\"trunk\" points=\"48,97 49,65 32,51 51,63 70,53 54,69 55,97\"/>\n  <polygon data-form=\"oak\" points=\"75,51 75,48 74,46 72,44 71,41 68,40 66,39 64,37 64,33 62,30 58,31 55,33 52,33 50,32 47,31 44,31 41,32 38,33 36,35 35,38 35,41 33,42 29,43 26,45 27,48 30,51 30,53 30,56 30,58 31,61 32,63 33,66 36,68 40,67 43,67 45,69 46,72 49,73 52,72 55,70 58,69 60,69 62,67 65,66 68,65 72,64 72,61 70,58 70,55 72,53\"/>\n  <polygon data-form=\"pine\" points=\"98,35 106,53 102,51 109,64 103,62 113,75 104,72 116,86 106,83 101,84 101,95 95,95 95,84 90,83 80,86 92,72 83,75 93,62 87,64 94,51 90,53\"/>\n  <polygon data-form=\"pine\" points=\"118,0 128,29 122,25 132,47 124,43 136,65 126,60 141,82 128,78 121,79 121,97 115,97 115,79 108,78 96,82 110,60 100,65 112,43 104,47 114,25 108,29\"/>\n  <polygon data-form=\"trunk\" points=\"137,96 138,70 123,59 140,68 157,60 143,74 144,96\"/>\n  <polygon data-form=\"oak\" points=\"161,59 161,56 160,54 159,52 158,50 155,49 153,48 152,46 151,43 150,41 147,41 143,43 141,44 139,42 136,41 134,42 131,43 129,43 127,45 126,47 126,50 124,51 120,52 118,54 119,56 121,59 122,60 121,63 122,65 123,67 123,69 124,71 127,72 130,72 133,72 134,74 136,76 139,77 141,76 144,75 146,74 148,73 150,72 152,71 155,71 158,70 159,67 157,64 157,62 159,61\"/>\n  <polygon data-form=\"pine\" points=\"190,56 196,68 193,66 198,76 194,74 201,83 195,81 203,90 196,89 192,89 192,96 188,96 188,89 184,89 177,90 185,81 179,83 186,74 182,76 187,66 184,68\"/>\n  <polygon data-form=\"trunk\" points=\"353,96 354,64 338,50 356,62 374,52 359,68 360,96\"/>\n  <polygon data-form=\"oak\" points=\"378,50 379,47 377,44 376,42 375,40 372,38 370,37 369,35 368,31 366,28 363,29 360,31 357,31 355,30 352,29 349,29 347,30 344,31 342,33 341,36 341,39 339,40 335,42 333,44 334,47 336,50 337,52 336,55 337,57 338,60 338,62 339,65 342,67 345,66 348,66 350,68 352,71 355,73 357,71 360,69 362,69 365,68 367,66 369,65 372,65 375,63 376,60 374,57 374,54 376,52\"/>\n  <polygon data-form=\"pine\" points=\"378,65 383,75 380,73 385,81 381,80 387,87 382,86 390,93 383,92 380,92 380,98 376,98 376,92 373,92 367,93 374,86 369,87 375,80 371,81 376,73 373,75\"/>\n  <polygon data-form=\"pine\" points=\"405,36 412,54 408,51 415,64 410,62 418,75 411,72 422,86 412,83 407,84 407,95 403,95 403,84 398,83 389,86 399,72 392,75 400,62 395,64 402,51 398,54\"/>\n  <polygon data-form=\"pine\" points=\"424,9 434,35 428,31 438,51 430,47 442,67 432,63 446,82 433,79 427,80 427,95 421,95 421,80 415,79 402,82 416,63 406,67 418,47 410,51 420,31 414,35\"/>\n  <polygon data-form=\"pine\" points=\"449,51 454,65 451,63 457,74 452,72 459,83 453,81 461,91 454,89 451,90 451,98 447,98 447,90 444,89 437,91 445,81 439,83 446,72 441,74 447,63 444,65\"/>\n  <polygon data-form=\"pine\" points=\"466,39 474,56 470,54 477,66 471,64 481,77 472,74 484,87 474,85 469,85 469,96 463,96 463,85 458,85 448,87 460,74 451,77 461,64 455,66 462,54 458,56\"/>\n  <polygon data-form=\"trunk\" points=\"500,97 501,56 480,39 503,54 526,42 506,62 507,97\"/>\n  <polygon data-form=\"oak\" points=\"532,39 532,36 530,33 529,30 527,27 524,25 521,24 519,22 518,17 516,14 512,14 508,17 505,18 501,16 498,14 494,15 491,16 488,17 485,20 484,23 484,27 481,28 476,30 473,32 475,36 477,39 478,42 478,45 478,49 479,51 480,55 481,58 485,60 489,59 493,59 495,61 498,66 501,67 505,65 508,63 511,62 514,61 517,59 520,58 524,57 528,56 529,52 526,48 526,45 528,42\"/>\n  <polygon data-form=\"pine\" points=\"546,37 553,54 549,52 556,65 550,62 559,75 551,72 562,85 553,83 548,84 548,94 544,94 544,84 539,83 531,85 541,72 533,75 542,62 536,65 543,52 539,54\"/>\n  <polygon data-form=\"trunk\" points=\"564,96 565,73 553,63 567,71 581,64 570,76 571,96\"/>\n  <polygon data-form=\"oak\" points=\"584,63 585,61 584,59 583,57 582,55 580,54 578,53 577,52 576,49 575,47 572,47 570,49 568,49 566,48 564,47 562,47 560,48 558,49 556,50 556,53 555,55 554,56 551,57 549,58 550,61 551,63 552,64 552,66 552,68 553,70 553,72 554,74 556,75 559,75 561,74 562,76 564,79 566,80 568,79 570,77 572,77 574,76 575,75 577,74 580,74 582,73 583,71 581,68 581,66 582,64\"/>\n  <polygon data-form=\"pine\" points=\"588,72 593,80 590,79 594,85 591,84 596,90 592,89 598,95 592,94 589,94 589,99 587,99 587,94 584,94 578,95 584,89 580,90 585,84 582,85 586,79 583,80\"/>\n</svg>"};
 const signature="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 81\" fill=\"#003845\" font-family=\"Segoe UI, sans-serif\" role=\"img\" aria-label=\"COGNiTiON’s Home Dome, designed Aaron Michael Harris\">\n  <svg x=\"48\" y=\"1\" width=\"94\" height=\"23\"\n\n\n   viewBox=\"0 0 690.60339 169.97786\"\n   version=\"1.1\"\n   id=\"svg289\"\n   inkscape:version=\"1.2.2 (732a01da63, 2022-12-09)\"\n   xmlns:inkscape=\"http://www.inkscape.org/namespaces/inkscape\"\n   xmlns:sodipodi=\"http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd\"\n   xmlns=\"http://www.w3.org/2000/svg\"\n   xmlns:svg=\"http://www.w3.org/2000/svg\">\n\n  <defs\n     id=\"defs286\">\n    <clipPath\n       clipPathUnits=\"userSpaceOnUse\"\n       id=\"clipPath1845\">\n      <path\n         d=\"M 0,1080 H 2160 V 0 H 0 Z\"\n         id=\"path1843\" />\n    </clipPath>\n  </defs>\n  <g\n     inkscape:label=\"Layer 1\"\n     inkscape:groupmode=\"layer\"\n     id=\"layer1\"\n     transform=\"translate(184.94624,-58.477165)\">\n    <g\n       id=\"g1839\"\n       transform=\"matrix(0.35277776,0,0,-0.35277778,-221.05987,333.99266)\"\n       style=\"display:inline\">\n      <g\n         id=\"g1841\"\n         clip-path=\"url(#clipPath1845)\"\n         style=\"display:inline\">\n        <g\n           id=\"g1847\"\n           transform=\"translate(363.2416,441.6505)\">\n          <path\n             d=\"m 0,0 c -4.85,4.161 -12.155,3.602 -16.316,-1.248 -45.19,-52.678 -124.811,-58.768 -177.49,-13.578 -25.517,21.891 -40.983,52.409 -43.547,85.933 -2.565,33.523 8.079,66.039 29.97,91.557 21.892,25.518 52.41,40.984 85.933,43.548 29.665,2.271 58.542,-5.804 82.479,-22.864 l -28.913,-34.012 c -14.941,9.567 -32.502,14.017 -50.498,12.638 -21.912,-1.676 -41.858,-11.785 -56.168,-28.464 -14.308,-16.679 -21.266,-37.932 -19.589,-59.844 1.676,-21.911 11.785,-41.859 28.464,-56.167 34.432,-29.538 86.475,-25.556 116.011,8.874 4.161,4.85 3.603,12.155 -1.248,16.316 -4.849,4.162 -12.154,3.603 -16.316,-1.248 -21.227,-24.746 -58.632,-27.607 -83.379,-6.378 -24.746,21.229 -27.607,58.633 -6.378,83.379 10.284,11.988 24.62,19.253 40.368,20.458 15.752,1.198 31.024,-3.795 43.011,-14.079 2.337,-2.004 5.379,-2.99 8.442,-2.754 3.069,0.242 5.915,1.697 7.908,4.042 l 43.712,51.421 c 4.126,4.853 3.553,12.128 -1.282,16.276 -30.21,25.917 -68.71,38.513 -108.389,35.48 -39.687,-3.036 -75.816,-21.345 -101.732,-51.554 -25.916,-30.21 -38.517,-68.703 -35.481,-108.39 3.036,-39.687 21.345,-75.816 51.555,-101.732 28.056,-24.068 62.565,-35.849 96.917,-35.849 42.006,0 83.774,17.617 113.204,51.923 C 5.409,-11.466 4.851,-4.161 0,0\"\n             style=\"fill:#003845;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1849\" />\n        </g>\n        <g\n           id=\"g1851\"\n           transform=\"translate(744.8929,611.7209)\">\n          <path\n             d=\"m 0,0 c 49.682,42.619 123.331,39.624 169.456,-5.043 l -33.372,-27.983 c -30.263,26.694 -76.47,27.709 -107.953,0.701 -34.432,-29.538 -38.412,-81.58 -8.875,-116.011 16.251,-18.943 39.308,-28.669 62.502,-28.667 18.963,10e-4 38.021,6.505 53.51,19.792 2.458,2.109 3.92,5.151 4.03,8.388 0.11,3.237 -1.142,6.373 -3.45,8.644 l -54.556,53.661 c -4.555,4.48 -11.881,4.421 -16.363,-0.135 -4.481,-4.556 -4.421,-11.882 0.135,-16.364 l 44.593,-43.862 c -23.92,-12.837 -54.446,-7.825 -72.837,13.611 -21.229,24.746 -18.368,62.15 6.379,83.379 24.745,21.23 62.148,18.369 83.379,-6.378 4.127,-4.812 11.358,-5.405 16.217,-1.333 l 50.911,42.69 c 2.37,1.986 3.844,4.837 4.098,7.918 0.253,3.082 -0.737,6.135 -2.75,8.482 C 141.555,63.851 47.295,71.063 -15.068,17.564 -19.918,13.404 -20.477,6.098 -16.316,1.248 -12.156,-3.602 -4.852,-4.16 0,0\"\n             style=\"fill:#003845;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1853\" />\n        </g>\n        <g\n           id=\"g1855\"\n           transform=\"translate(1155.1355,631.6995)\">\n          <path\n             d=\"m 0,0 h -60.168 c -6.392,0 -11.571,-5.18 -11.571,-11.571 v -53.997 c 0,-6.39 5.179,-11.571 11.571,-11.571 6.391,0 11.57,5.181 11.57,11.571 v 42.426 h 37.027 v -201.16 l -139.348,202.324 c -3.624,5.261 -10.829,6.59 -16.092,2.966 -0.031,-0.021 -0.057,-0.046 -0.088,-0.067 -4.645,-1.504 -8.006,-5.86 -8.006,-11.005 v -207.504 h -43.198 v 119.565 c 0,6.391 -5.18,11.571 -11.571,11.571 -6.39,0 -11.57,-5.18 -11.57,-11.571 v -90.548 c -1.749,-0.409 -3.429,-1.225 -4.886,-2.475 -52.679,-45.19 -132.298,-39.1 -177.489,13.578 -4.161,4.851 -11.467,5.409 -16.316,1.248 -4.851,-4.161 -5.409,-11.466 -1.249,-16.316 29.434,-34.31 71.194,-51.923 113.204,-51.923 30.3,0 60.726,9.185 86.736,27.867 v -12.567 c 0,-6.39 5.18,-11.571 11.57,-11.571 h 66.34 c 6.39,0 11.571,5.181 11.571,11.571 V -61.261 L -9.529,-268.065 c 2.199,-3.194 5.794,-5.008 9.53,-5.008 1.144,0 2.301,0.17 3.436,0.523 4.837,1.505 8.134,5.982 8.134,11.049 v 249.93 C 11.571,-5.18 6.391,0 0,0\"\n             style=\"fill:#003845;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1857\" />\n        </g>\n        <g\n           id=\"g1859\"\n           transform=\"translate(1279.3292,525.2476)\">\n          <path\n             d=\"M 0,0 C -6.391,0 -11.571,-5.181 -11.571,-11.571 V -131.136 H -54.769 V -11.571 C -54.769,-5.181 -59.948,0 -66.339,0 -72.731,0 -77.91,-5.181 -77.91,-11.571 v -131.136 c 0,-6.391 5.179,-11.571 11.571,-11.571 H 0 c 6.391,0 11.571,5.18 11.571,11.571 V -11.571 C 11.571,-5.181 6.391,0 0,0\"\n             style=\"fill:#003845;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1861\" />\n        </g>\n        <g\n           id=\"g1863\"\n           transform=\"translate(1459.0632,574.6166)\">\n          <path\n             d=\"m 0,0 h -38.57 c -6.391,0 -11.57,-5.18 -11.57,-11.571 0,-0.57 0.055,-1.127 0.135,-1.675 -0.584,-1.383 -0.907,-2.902 -0.907,-4.496 V -180.505 H -94.11 v 162.763 c 0,1.595 -0.322,3.113 -0.906,4.496 0.08,0.548 0.135,1.105 0.135,1.675 0,6.391 -5.18,11.571 -11.571,11.571 h -38.569 c -6.391,0 -11.571,-5.18 -11.571,-11.571 0,-6.39 5.18,-11.571 11.571,-11.571 h 27.77 v -168.934 c 0,-6.39 5.179,-11.571 11.57,-11.571 h 66.34 c 6.391,0 11.571,5.181 11.571,11.571 V -23.142 H 0 c 6.391,0 11.571,5.181 11.571,11.571 C 11.571,-5.18 6.391,0 0,0\"\n             style=\"fill:#003845;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1865\" />\n        </g>\n        <g\n           id=\"g1867\"\n           transform=\"translate(1570.9148,455.8225)\">\n          <path\n             d=\"m 0,0 c -6.391,0 -11.571,-5.181 -11.571,-11.571 v -50.14 H -54.769 V 57.854 c 0,6.391 -5.179,11.571 -11.571,11.571 -6.391,0 -11.57,-5.18 -11.57,-11.571 V -73.282 c 0,-6.39 5.179,-11.571 11.57,-11.571 H 0 c 6.391,0 11.571,5.181 11.571,11.571 v 61.711 C 11.571,-5.181 6.391,0 0,0\"\n             style=\"fill:#003845;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1869\" />\n        </g>\n        <g\n           id=\"g1871\"\n           transform=\"translate(1537.745,569.9883)\">\n          <path\n             d=\"m 0,0 c -16.163,0 -29.313,13.15 -29.313,29.313 0,16.163 13.15,29.313 29.313,29.313 16.163,0 29.313,-13.15 29.313,-29.313 C 29.313,13.15 16.163,0 0,0 m -291.585,0 c -16.164,0 -29.313,13.15 -29.313,29.313 0,16.163 13.149,29.313 29.313,29.313 16.163,0 29.312,-13.15 29.312,-29.313 C -262.273,13.15 -275.422,0 -291.585,0 M 0,81.767 c -18.103,0 -34.092,-9.218 -43.522,-23.207 -0.401,0.042 -0.807,0.066 -1.219,0.066 h -203.364 c -9.437,13.952 -25.405,23.141 -43.48,23.141 -28.925,0 -52.455,-23.531 -52.455,-52.454 0,-28.924 23.53,-52.455 52.455,-52.455 28.924,0 52.454,23.531 52.454,52.455 0,2.089 -0.137,4.145 -0.375,6.171 h 187.427 c -0.239,-2.026 -0.375,-4.082 -0.375,-6.171 0,-28.924 23.53,-52.455 52.454,-52.455 28.924,0 52.455,23.531 52.455,52.455 0,28.923 -23.531,52.454 -52.455,52.454\"\n             style=\"fill:#003845;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1873\" />\n        </g>\n        <g\n           id=\"g1875\"\n           transform=\"translate(2048.4143,631.6995)\">\n          <path\n             d=\"m 0,0 h -60.168 c -6.391,0 -11.571,-5.18 -11.571,-11.571 v -53.997 c 0,-6.39 5.18,-11.571 11.571,-11.571 6.391,0 11.57,5.181 11.57,11.571 v 42.426 h 37.027 v -201.16 L -150.92,-21.978 c -3.626,5.262 -10.829,6.592 -16.092,2.966 -0.03,-0.021 -0.057,-0.046 -0.087,-0.067 -4.645,-1.503 -8.006,-5.859 -8.006,-11.005 v -207.504 h -54.769 c -6.391,0 -11.571,-5.181 -11.571,-11.571 0,-6.39 5.18,-11.571 11.571,-11.571 h 66.339 c 6.391,0 11.571,5.181 11.571,11.571 V -61.261 L -9.529,-268.065 c 2.199,-3.194 5.794,-5.008 9.531,-5.008 1.143,0 2.3,0.17 3.435,0.523 4.837,1.505 8.134,5.982 8.134,11.049 v 249.93 C 11.571,-5.18 6.391,0 0,0\"\n             style=\"fill:#003845;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1877\" />\n        </g>\n        <g\n           id=\"g1879\"\n           transform=\"translate(662.709,480.1801)\">\n          <path\n             d=\"m 0,0 c -3.107,-12.125 -7.926,-23.747 -14.321,-34.546 -2.052,-3.464 -2.155,-7.746 -0.274,-11.305 L 1.317,-75.944 -19.798,-97.057 -49.89,-81.146 c -3.559,1.881 -7.839,1.779 -11.304,-0.273 -10.799,-6.396 -22.422,-11.214 -34.547,-14.322 -3.899,-0.999 -6.999,-3.953 -8.184,-7.799 l -10.024,-32.516 h -29.86 l -10.023,32.516 c -1.186,3.846 -4.285,6.8 -8.185,7.799 -12.124,3.108 -23.747,7.926 -34.546,14.322 -3.464,2.052 -7.747,2.155 -11.305,0.273 l -30.092,-15.911 -21.114,21.113 15.911,30.093 c 1.882,3.559 1.779,7.841 -0.273,11.305 -6.396,10.799 -11.214,22.421 -14.321,34.546 -1,3.9 -3.954,6.999 -7.8,8.185 l -32.516,10.023 v 29.86 l 32.516,10.024 c 3.846,1.185 6.8,4.284 7.8,8.184 3.107,12.125 7.925,23.748 14.321,34.546 2.052,3.464 2.155,7.746 0.273,11.305 l -15.911,30.093 21.114,21.114 30.092,-15.912 c 3.56,-1.882 7.841,-1.778 11.305,0.274 10.799,6.395 22.422,11.213 34.546,14.321 3.9,0.999 6.999,3.953 8.185,7.8 l 10.023,32.516 h 29.86 l 10.024,-32.516 c 1.185,-3.847 4.285,-6.801 8.184,-7.8 12.125,-3.108 23.748,-7.926 34.547,-14.321 3.463,-2.052 7.744,-2.155 11.304,-0.274 l 30.092,15.912 21.115,-21.114 -15.912,-30.093 c -1.881,-3.559 -1.778,-7.841 0.274,-11.305 C -7.926,90.024 -3.107,78.401 0,66.276 1,62.376 3.953,59.277 7.8,58.092 L 40.316,48.068 V 18.208 L 7.8,8.185 C 3.953,6.999 1,3.9 0,0 m 8.817,-40.619 c 4.889,9.109 8.852,18.669 11.836,28.549 l 29.423,9.071 c 7.708,1.629 13.381,8.52 13.381,16.501 v 39.273 c 0,7.98 -5.673,14.871 -13.381,16.5 l -29.423,9.071 c -2.984,9.88 -6.947,19.44 -11.836,28.55 l 14.399,27.23 c 4.296,6.604 3.435,15.487 -2.208,21.129 l -27.77,27.771 c -3.185,3.185 -7.421,4.939 -11.926,4.939 -3.252,0 -6.473,-0.962 -9.197,-2.73 l -27.236,-14.401 c -9.109,4.889 -18.67,8.852 -28.55,11.836 l -9.071,29.422 c -1.629,7.709 -8.52,13.382 -16.5,13.382 h -39.274 c -7.98,0 -14.87,-5.673 -16.5,-13.382 l -9.07,-29.422 c -9.881,-2.984 -19.441,-6.947 -28.55,-11.836 l -27.237,14.401 c -2.723,1.768 -5.945,2.73 -9.196,2.73 -4.505,0 -8.74,-1.753 -11.927,-4.939 l -27.77,-27.771 c -5.642,-5.642 -6.504,-14.525 -2.207,-21.129 l 14.399,-27.23 c -4.889,-9.11 -8.852,-18.67 -11.836,-28.55 l -29.424,-9.071 c -7.708,-1.629 -13.381,-8.52 -13.381,-16.5 V 13.502 c 0,-7.981 5.673,-14.872 13.381,-16.501 l 29.424,-9.071 c 2.984,-9.88 6.947,-19.44 11.836,-28.549 l -14.399,-27.231 c -4.297,-6.603 -3.435,-15.487 2.207,-21.129 l 27.772,-27.772 c 3.185,-3.184 7.42,-4.938 11.925,-4.938 3.251,0 6.473,0.963 9.196,2.73 l 27.237,14.402 c 9.109,-4.889 18.669,-8.852 28.55,-11.836 l 9.07,-29.424 c 1.63,-7.708 8.52,-13.381 16.5,-13.381 h 39.274 c 7.98,0 14.871,5.673 16.5,13.381 l 9.071,29.424 c 9.88,2.984 19.441,6.947 28.55,11.836 l 27.236,-14.402 c 2.723,-1.767 5.945,-2.73 9.196,-2.73 h 0.001 c 4.505,0 8.741,1.754 11.926,4.939 l 27.77,27.771 c 5.643,5.642 6.504,14.526 2.208,21.129 z\"\n             style=\"fill:#00abca;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1881\" />\n        </g>\n        <g\n           id=\"g1883\"\n           transform=\"translate(533.8303,441.5706)\">\n          <path\n             d=\"m 0,0 c -39.562,0 -71.748,32.186 -71.748,71.748 0,39.561 32.186,71.747 71.748,71.747 39.562,0 71.748,-32.186 71.748,-71.747 C 71.748,32.186 39.562,0 0,0 m 0,166.637 c -52.322,0 -94.889,-42.567 -94.889,-94.889 0,-52.322 42.567,-94.89 94.889,-94.89 52.322,0 94.889,42.568 94.889,94.89 0,52.322 -42.567,94.889 -94.889,94.889\"\n             style=\"fill:#00abca;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1885\" />\n        </g>\n        <g\n           id=\"g1887\"\n           transform=\"translate(1720.5962,677.6228)\">\n          <path\n             d=\"m 0,0 c 6.391,0 11.571,5.181 11.571,11.571 v 80.224 c 0,6.391 -5.18,11.571 -11.571,11.571 -6.391,0 -11.571,-5.18 -11.571,-11.571 V 11.571 C -11.571,5.181 -6.391,0 0,0\"\n             style=\"fill:#00abca;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1889\" />\n        </g>\n        <g\n           id=\"g1891\"\n           transform=\"translate(1804.2272,649.8769)\">\n          <path\n             d=\"m 0,0 c 1.906,-1.189 4.023,-1.756 6.115,-1.756 3.86,0 7.633,1.931 9.827,5.446 l 37.507,60.103 c 3.384,5.421 1.731,12.559 -3.69,15.942 -5.421,3.381 -12.557,1.731 -15.941,-3.691 L -3.69,15.942 C -7.074,10.521 -5.421,3.383 0,0\"\n             style=\"fill:#00abca;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1893\" />\n        </g>\n        <g\n           id=\"g1895\"\n           transform=\"translate(1625.1411,653.5673)\">\n          <path\n             d=\"m 0,0 c 2.194,-3.516 5.966,-5.446 9.826,-5.446 2.093,0 4.21,0.567 6.116,1.756 5.42,3.383 7.073,10.52 3.689,15.942 l -37.507,60.102 c -3.384,5.422 -10.522,7.073 -15.942,3.69 -5.42,-3.383 -7.073,-10.52 -3.689,-15.942 z\"\n             style=\"fill:#00abca;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1897\" />\n        </g>\n        <g\n           id=\"g1899\"\n           transform=\"translate(1821.8035,438.5393)\">\n          <path\n             d=\"m 0,0 c 20.1,28.782 26.985,60.645 20.464,94.702 -9.702,50.677 -48.324,88.288 -100.793,98.155 -47.011,8.846 -98.15,-13.979 -124.353,-55.496 -27.092,-42.919 -25.367,-97.327 4.395,-138.611 9.757,-13.533 20.97,-26.925 33.331,-39.805 8.452,-8.809 12.273,-17.562 12.021,-27.546 -0.184,-7.399 2.704,-11.935 5.162,-14.439 3.647,-3.717 8.759,-5.601 15.194,-5.601 0.069,0 0.137,0 0.206,0 0.933,0.006 1.864,0.125 2.768,0.354 l 80.273,20.33 c 6.195,1.569 9.945,7.862 8.377,14.058 -1.569,6.194 -7.868,9.941 -14.057,8.376 l -10.649,-2.697 v 83.343 c 0,4.306 -2.391,8.256 -6.207,10.253 -3.813,1.996 -8.424,1.707 -11.961,-0.747 L -100,34.793 v 43 c 0,6.39 -5.18,11.571 -11.571,11.571 -6.391,0 -11.571,-5.181 -11.571,-11.571 V 12.677 c 0,-4.305 2.391,-8.256 6.207,-10.252 3.816,-1.996 8.425,-1.708 11.961,0.746 l 14.171,9.836 v -67.088 l -41.06,-10.399 c -0.762,14.427 -6.809,27.373 -18.397,39.447 -11.613,12.103 -22.129,24.658 -31.255,37.316 -24.211,33.585 -25.624,77.832 -3.598,112.726 21.262,33.688 62.588,52.234 100.507,45.106 42.916,-8.071 74.468,-38.634 82.341,-79.764 C 3.037,62.659 -2.584,36.719 -18.974,13.251 -22.632,8.011 -21.352,0.798 -16.112,-2.861 -10.873,-6.521 -3.66,-5.238 0,0\"\n             style=\"fill:#00abca;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1901\" />\n        </g>\n        <g\n           id=\"g1903\"\n           transform=\"translate(1760.5563,340.4228)\">\n          <path\n             d=\"m 0,0 -65.139,-18.559 c -6.147,-1.751 -9.708,-8.153 -7.958,-14.299 1.45,-5.086 6.084,-8.403 11.122,-8.403 1.05,0 2.117,0.144 3.176,0.446 L 6.34,-22.256 c 6.147,1.751 9.709,8.153 7.958,14.299 C 12.547,-1.811 6.141,1.748 0,0\"\n             style=\"fill:#00abca;fill-opacity:1;fill-rule:nonzero;stroke:none\"\n             id=\"path1905\" />\n        </g>\n      </g>\n    </g>\n  </g>\n</svg>\n  <text x=\"143\" y=\"19\" font-size=\"14\" font-weight=\"700\">’s</text>\n  <g stroke=\"#003845\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" transform=\"translate(15 31) scale(.4) skewX(-9)\">\n    <path d=\"M11 6 8 60M49 4l-2 56M4 36q23-7 52-6\"/>\n    <path d=\"M81 23c-18-2-25 37-5 37 18 0 24-37 5-37ZM110 24l-1 35c4-43 30-50 26-9v8c3-40 28-49 25-14l-1 13\"/>\n    <path d=\"M181 43c40-3 27-32 7-18-16 12-15 46 18 29\"/>\n    <g transform=\"translate(224 -73)\">\n    <path d=\"M12 82 9 132M3 82c60-20 61 54 5 50\"/>\n    <path d=\"M78 95c-18-2-25 37-5 37 18 0 24-37 5-37ZM106 96l-1 35c4-43 30-50 26-9v8c3-40 28-49 25-14l-1 13\"/>\n    <path d=\"M177 115c40-3 27-32 7-18-16 12-15 46 18 29\"/>\n    </g>\n  </g>\n  <path d=\"M37 63Q98 59 163 63\" fill=\"none\" stroke=\"#00abca\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <text x=\"100\" y=\"77\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\">designed Aaron Michael Harris</text>\n</svg>";
-const observer="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 100\" fill=\"#ffc69a\" stroke=\"#17313d\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M70 83Q50 68 46 33C45 19 55 18 56 32Q61 58 85 71M130 83Q150 68 154 33C155 19 145 18 144 32Q139 58 115 71\"/>\n  <path d=\"M77 96V88L59 78 70 60 92 70H108L130 60 141 78 123 88V96\" fill=\"#49d5d7\"/>\n  <path d=\"M95 78Q100 90 105 78\"/>\n  <circle cx=\"72\" cy=\"60\" r=\"7\"/><circle cx=\"128\" cy=\"60\" r=\"7\"/>\n  <path d=\"M72 54C72 21 128 21 128 54Q128 80 100 81T72 54\"/>\n  <path d=\"M70 56Q60 34 77 28 95 13 115 25 138 27 131 57 122 50 120 41 115 45 109 40 102 51 91 46 94 43 93 40 81 48 76 45Z\" fill=\"#473233\"/>\n  <g stroke=\"none\"><ellipse cx=\"88\" cy=\"55\" rx=\"4.5\" ry=\"6\" fill=\"#142633\"/><ellipse cx=\"112\" cy=\"55\" rx=\"4.5\" ry=\"6\" fill=\"#142633\"/>\n  <circle cx=\"89\" cy=\"53\" r=\"1.7\" fill=\"white\"/><circle cx=\"113\" cy=\"53\" r=\"1.7\" fill=\"white\"/>\n  <ellipse cx=\"80\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#f89578\"/><ellipse cx=\"120\" cy=\"63\" rx=\"5\" ry=\"3\" fill=\"#f89578\"/></g>\n  <path d=\"M94 64Q100 62 106 64 105 74 100 74T94 64\" fill=\"#e96956\"/>\n  <path d=\"M24 24 99 3 176 24 149 30Q100 19 51 30Z\" fill=\"white\"/>\n  <path d=\"M24 24Q100 8 176 24L149 30Q100 21 51 30Z\" fill=\"#a5e4ea\"/>\n  <path d=\"M100 4V17\" stroke-dasharray=\"3 3\"/>\n  <path d=\"M44 34Q41 20 47 21L52 27Q57 21 57 29L54 35M156 34Q159 20 153 21L148 27Q143 21 143 29L146 35\"/>\n  <path d=\"M23 46V32m-6 7 6-7 6 7M177 46V32m-6 7 6-7 6 7\" fill=\"none\" stroke=\"#008795\" stroke-width=\"3.5\"/>\n</svg>";
+const address='discovercognition.org/homedome';
+function foldGuide(frame){
+  const {panel}=frame.guides;
+  // Keep the faint hatch inside the covered quarter, clear of the 3 mm sky repeat.
+  const r=frame.sky-3,edge=angle=>pointText(polar(angle,r));
+  const sector=`M425 425L${edge(frame.lip+2)}A${r} ${r} 0 0 0 ${edge(frame.bearing)}Z`;
+  return `<defs>
+    <pattern id="underlay" width="17" height="17" patternUnits="userSpaceOnUse">
+      <path d="M-1 1L1-1M-1 18L18-1M16 18L18 16" stroke="#d6e4e6" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <path id="covered-hatch" d="${sector}" fill="url(#underlay)"/>
+  <g id="covered-panel" transform="translate(${panel.x} ${panel.y})" text-anchor="middle">
+    <g stroke="white" stroke-width="5" paint-order="stroke" stroke-linejoin="round">
+      <text y="-50" font-size="17">Cut along the line.</text>
+      <text y="44" font-size="19" font-weight="800">Put A over B.</text>
+      <text y="65" font-size="17">Tape the edge.</text>
+    </g>
+    <circle cx="-52" cy="-8" r="20" fill="#003845"/>
+    <circle cx="52" cy="-8" r="19" fill="white" stroke="#003845" stroke-width="2.5"/>
+    <text x="-52" y="0" font-size="23" fill="white">A</text>
+    <text x="52" y="0" font-size="23">B</text>
+    <path d="M-25-11 Q0-36 25-11L12-13 M25-11L23-24" fill="none" stroke="#007681" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>`;
+}
 function corners(frame,settings,info,showFuture) {
   const inset=Math.max(27,settings.inset*100),fold=frame.delta===90;
-  const size=(v,w,t)=>fit(t,v*settings.scale,w,720);
-  const {a,b,panel}=frame.guides;
-  const stamp=build.version+' · '+build.preview+' · '+build.modified;
-  const dy=fold?Math.min(107,frame.R===425?94:inset+69):Math.max(83,inset+59);
+  const {a,b}=frame.guides;
+  // Width of a right-aligned line above the rounded rim, including borderless print.
+  const {scale}=settings;
+  const line=(text,y,size,weight=750)=>{
+    const top=425-inset+y-size*1.12;
+    const width=425-inset-Math.sqrt(Math.max(0,frame.R**2-top**2))-7;
+    return fit(text,size,width,weight);
+  };
+  const {stamp,badge}=release;
   return `<g id="corners" fill="${style.teal}" font-weight="750">
     <g transform="rotate(-45)">
-      ${signature.replace('<svg','<svg x="-100" y="'+dy+'" width="200" height="81"')}
+      ${sheetTitle(signature,frame,badge)}
     </g>
     ${fold?`<g id="corner-match" text-anchor="middle">
       <g transform="rotate(-45 ${a.x} ${a.y})">
@@ -11317,18 +11858,17 @@ function corners(frame,settings,info,showFuture) {
       <text x="${b.x}" y="${b.y}" font-size="19">B</text>
       <text x="${b.x}" y="${b.y+10}" font-size="8">UNDER</text>
     </g>
-    <g id="covered-panel" transform="translate(${panel.x} ${panel.y})" text-anchor="middle">
-      ${observer.replace('<svg','<svg x="-82" y="-77" width="164" height="82"')}
-      <text y="30" font-size="18" font-weight="800">Hold it overhead.</text>
-      <text y="51" font-size="15" font-weight="600">Stars face you.</text>
-    </g>`:''}
-    <g text-anchor="end" transform="translate(${850-inset} ${850-inset})">
-      <text y="-92" font-size="${size(19,104,info.place)}">${info.place}</text>
-      <text y="-71" font-size="${size(16,119,info.date)}">${info.date}</text>
-      <text y="-47" font-size="${size(21,124,info.time)}" fill="#00768a">${info.time}</text>
-      ${showFuture?futureMark({x:-163,y:-28}):''}
-      <text y="-22" font-size="${size(15,152,'Print again by '+info.refresh)}">Print again by ${info.refresh}</text>
-      <text y="-2" font-size="11.2" font-weight="500">${stamp}</text>
+    ${foldGuide(frame)}`:''}
+    <g id="refresh" text-anchor="end" transform="translate(${850-inset} ${850-inset})">
+      <text y="-98" font-size="${line(info.place,-98,19*scale)}">${info.place}</text>
+      <text y="-79" font-size="${line(info.date,-79,16*scale)}">${info.date}</text>
+      <text y="-58" font-size="${line('Print a fresh one by',-58,14*scale)}">Print a fresh one by</text>
+      ${showFuture?futureMark({x:-textWidth(info.refresh,21,750)-13,y:-44}):''}
+      <text y="-37" font-size="21" fill="#00768a">${info.refresh}</text>
+      <a href="https://${address}" target="_blank" rel="noopener noreferrer">
+        <text y="-18" font-size="${line(address,-18,12.5*scale)}" fill="#00687c" text-decoration="underline">${address}</text>
+      </a>
+      <text id="sheet-credit" y="-2" font-size="${line(stamp,-2,11.2,500)}" font-weight="500">${stamp}</text>
     </g>
   </g>`;
 }
@@ -11362,7 +11902,7 @@ function sheet(settings,model,report={}) {
     if(!trial.missed.length)break;
   }
   const frame=report.frame;
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="sheet" viewBox="0 0 850 1100" role="img" aria-label="COGNiTiON’s Home Dome. ${info.place}. ${info.date} ${info.time}. Face north. Hold the map overhead with the print facing you. ${model.groups.map(g=>g.name).concat(model.bodyIds.filter(id=>model.positions[id].alt>=0)).join(', ')}. The filled stars show ${settings.dusk?'dusk':info.time}." fill="${style.ink}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="sheet" viewBox="0 0 850 1100" role="group" aria-label="COGNiTiON’s Home Dome. ${info.place}. ${info.date} ${info.time}. Face north. Hold the map overhead with the print facing you. ${model.groups.map(g=>g.name).concat(model.bodyIds.filter(id=>model.positions[id].alt>=0)).join(', ')}. The filled stars show ${settings.dusk?'dusk':info.time}." fill="${style.ink}">
     <rect width="850" height="1100" fill="white"/>
     ${corners(frame,settings,info,settings.future&&!model.timeOnly&&!report.missingFuture)}
     <circle id="rim" cx="425" cy="425" r="${frame.ring}" fill="none" stroke="#0b1014" stroke-width="${frame.rim}"/>
@@ -11376,7 +11916,7 @@ function sheet(settings,model,report={}) {
 
 return {sheet};
 })();
-const m21 = (() => {
+const m22 = (() => {
 const {recognizable} = m4;
 
 const rules={zenith:15,wide:30,sector:30,min:10,solar:20,moon:12};
@@ -11449,10 +11989,11 @@ const {today,observation,clock} = m7;
 const {brand, titleArt, icon} = m10;
 const {landscape} = m11;
 const {style} = m12;
-const {sheet} = m20;
+const {sheet} = m21;
+const {release} = m19;
 
 const {bodies} = m6;
-const {slots,suggest} = m21;
+const {slots,suggest} = m22;
 const byId = id => document.getElementById(id);
 byId('logo').innerHTML=brand(true);
 byId('heading').innerHTML=titleArt();
@@ -11470,7 +12011,38 @@ byId('forest').value=option('forest',['off','pines','mixed','woodland'],'pines')
 for(const id of ['height','span'])if(params.has(id)&&Number.isFinite(Number(params.get(id))))byId(id).value=params.get(id);
 byId('weeks').value=option('weeks',['1','2','4'],'2');
 byId('ruler').checked=params.get('ruler')==='1';
-byId('settings').onclick=()=>byId('options').showModal();
+const options=byId('options'),about=byId('about');
+byId('settings').onclick=()=>{
+  options.showModal();
+  options.scrollTop=0;
+};
+byId('build-info').textContent=release.about;
+byId('open-about').onclick=()=>{
+  about.open=true;
+  options.showModal();
+  const heading=about.querySelector('summary');
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:'start'});
+};
+byId('copy-credit').onclick=async()=>{
+  const credit=byId('credit'),fallback=byId('credit-text'),status=byId('copy-status');
+  const text=[credit.textContent,...Array.from(credit.querySelectorAll('a'),link=>link.href)].join('\n');
+  try {
+    await navigator.clipboard.writeText(text);
+    fallback.hidden=true;
+    status.textContent='Credit and links copied.';
+  } catch {
+    fallback.value=text;
+    fallback.hidden=false;
+    fallback.focus();
+    fallback.select();
+    status.textContent='Use Copy on the selected text to include both links.';
+  }
+};
+options.addEventListener('close',()=>{
+  byId('copy-status').textContent='';
+  byId('credit-text').hidden=true;
+});
 byId('night').value=params.has('date')?params.get('date'):today();
 byId('minute').value=params.get('time')||'';
 let invalidTime=Boolean(params.get('time')&&!byId('minute').value);
@@ -11541,7 +12113,7 @@ function render() {
     cut:byId('cut').value,bearing:+byId('bearing').value,arc:+byId('arc').value,
     clearance:byId('clearance').value,repeat:+byId('repeat').value/100,
     distance:+byId('distance').value,correction:+byId('correction').value/100,
-    inset:Number(byId('margin').value),writing:byId('writing').checked,ruler:byId('ruler').checked,
+    inset:Number(byId('margin').value),ruler:byId('ruler').checked,
     overlap:Number(byId('overlap').value), dusk:false,
     strength:Number(byId('strength').value)/100,
     scale:params.get('stress')==='1'?1.2:1, rim:style.rim*(params.get('stress')==='1'?2:1)
@@ -11553,7 +12125,7 @@ function render() {
     byId('width').textContent=settings.overlap===90?'Match the top two corners.':'Match the rim marks ('+mm.toFixed(1)+' mm).';
     if(when==='manual'&&(invalidTime||!byId('minute').value)) throw Error('Enter a local time or choose tonight’s sky.');
     const model=observation(byId('night').value,when==='manual'?byId('minute').value:'',{
-      weeks:+byId('weeks').value,
+      kids:true,weeks:+byId('weeks').value,
       disabled:bodies.filter(id=>!byId('show-'+id).checked),
       when,bears:byId('bears').checked,belt:byId('belt').checked,cross:byId('cross').checked,
       extra:[...(byId('cluster').checked?['M45']:[]),...(byId('belt').checked?['belt']:[]),...(byId('cross').checked?['cross']:[])],
@@ -11580,12 +12152,13 @@ function render() {
     recommendations(model,report);
     byId('date').textContent=model.info.long;
     byId('time').innerHTML='Look up at <strong>'+model.info.time+'</strong>';
-    byId('window').textContent='Civil dusk '+clock(model.dusk)+' to midnight. '+(model.reason||model.info.choice+' at '+model.info.time+'.');
+    byId('window').textContent=(model.timeOnly?'':'Trails from '+clock(model.dusk,model.site,model.kids)+' to midnight. ')+
+      (model.reason||model.info.choice+' at '+model.info.time+'.');
     for(const item of byId('when').options){
       if(item.value==='manual')continue;
       const minute=model.minutes[item.value];
       const label={night:'Night',nautical:'Nautical dusk',civil:'Civil dusk'}[item.value];
-      item.textContent=label+(minute?' · '+clock(minute):' · unavailable');
+      item.textContent=label+(minute?' · '+clock(minute,model.site,model.kids):' · unavailable');
       item.disabled=!minute&&item.value!=='night';
     }
     byId('issue').textContent='';
